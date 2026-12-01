@@ -169,11 +169,14 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 .omk-art{filter:drop-shadow(0 8px 14px rgba(0,191,255,.35))}
 @keyframes calm{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.hr svg,.jar,.dragw.inpool .omikuji{animation:none}}
+
+/* 遊樂場（小遊戲嵌入） */
+#v_game>*{flex:none}#gframe{width:min(1100px,100%);height:1700px;border:0;border-radius:20px;background:#fffdf7;box-shadow:0 0 30px rgba(0,191,255,.35);margin-top:8px}
 </style></head>
 <body>
 <canvas id="cv"></canvas>
 <nav><b>可爾必思<small>CALPIS</small></b>
-<button data-v="home">首頁</button><button data-v="map">星河地圖</button><button data-v="pool">星星水池</button><button data-v="me">我的頁面</button><button data-v="sticker">星星拍貼</button><button id="ni">活動說明</button></nav>
+<button data-v="home">首頁</button><button data-v="map">星河地圖</button><button data-v="pool">星星水池</button><button data-v="me">我的頁面</button><button data-v="sticker">星星拍貼</button><button data-v="game">遊樂場</button><button id="ni">活動說明</button></nav>
 <main>
 <section class="v on" id="v_home">
 <div class="hl"><div id="hp" class="note"></div><h1>一起點亮<br>屬於我們的星河</h1>
@@ -188,6 +191,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <section class="v" id="v_pool"><h2>星星水池</h2><p>每天一張水籤：親手把籤紙拖進水池，泡在水裡，籤詩才會浮現。水面漂浮著大家收藏的星星瓶，每個星星瓶下方是主人的名字；好友越多，星星瓶越亮。點一下星星瓶，走進他的星星小房間，看照片牆、星星牆，還能留一瓶星星祝福給他。</p><div id="pf"></div><div class="pool" id="pl"></div></section>
 <section class="v" id="v_me"><h2>我的頁面</h2><div id="pub"></div><button class="btn p" id="myroom">進入我的星星小房間</button>
 <h3 id="m1"></h3><div class="grid" id="mg"></div><h3>朋友的點亮</h3><div class="af"><input id="fn" maxlength="6" inputmode="numeric" placeholder="輸入朋友 PIN 碼" aria-label="朋友 PIN 碼"><button class="btn p" id="fa">新增好友</button></div><div class="af"><span id="mypin"></span><button class="btn" id="sp">轉傳我的 PIN 碼</button></div><div class="note" id="fm"></div><div id="fr"></div><h3>我的拍貼</h3><div class="stk" id="stk"></div><h3 id="jh">可爾必思星星瓶</h3><div id="jr"></div></section>
+<section class="v" id="v_game"><h2>可爾必思遊樂場</h2><p>十三個小遊戲：大隊接力、撕包裝、彈瓶蓋、乾杯、調飲、擺攤、合成大水玉……每天第一次玩完一局，就能得到 1 個星星代幣！</p><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="可爾必思遊樂場" loading="lazy" allow="autoplay"></iframe></section>
 <section class="v" id="v_sticker"><h2>星星拍貼</h2><p>選一款模板，拍照或上傳照片，拍滿四格就能收藏！點一下畫面上的格子，可以選擇要拍或要換的那一格。每個月都有不同的限定框。</p>
 <div class="note" style="opacity:1">點選下面的預覽，切換拍貼外框｜<b id="mnow"></b></div><div class="tpl" id="tpl"></div><canvas id="bc"></canvas>
 <div class="bar"><label class="btn p">拍照<input type="file" id="bcap" accept="image/*" capture="user" hidden></label><label class="btn">上傳照片<input type="file" id="bup" accept="image/*" multiple hidden></label></div>
@@ -197,7 +201,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <div class="demo">展示用：切換月份看限定框 <select id="mdemo" aria-label="切換月份"></select></div></section>
 </main>
 <div class="ov" id="mo"><div id="m"></div></div>
-<div class="ov" id="io"><div class="box wide"><div id="t1"><h2>參與方式</h2><div class="steps"><div style="flex-basis:260px"><b>1 三種方式點星星</b><br>① 購買一瓶可爾必思，掃描瓶蓋<br>② 新增好友<br>③ 第一次拍完星星拍貼<br><small>每項各得 1 個星星代幣，到首頁按「進入星河地圖」點星星</small></div><div><b>2 抽星星</b>點亮一顆本月或本期活動中限定星座的星星</div><div><b>3 星星水池</b>每天一張水籤，親手放進水池，籤詩才會浮現；和朋友一起打造自己的星星空間</div><div><b>4 我的頁面</b>查看地圖、朋友與星星瓶</div></div><p class="note">本期活動（五月期中考）只會抽到五月的星座，其餘星座以淡色顯示。</p></div><button class="btn p" id="ix">關閉</button></div></div>
+<div class="ov" id="io"><div class="box wide"><div id="t1"><h2>參與方式</h2><div class="steps"><div style="flex-basis:260px"><b>1 三種方式點星星</b><br>① 購買一瓶可爾必思，掃描瓶蓋<br>② 新增好友<br>③ 第一次拍完星星拍貼<br>④ 每天玩一局遊樂場<br><small>每項各得 1 個星星代幣，到首頁按「進入星河地圖」點星星</small></div><div><b>2 抽星星</b>點亮一顆本月或本期活動中限定星座的星星</div><div><b>3 星星水池</b>每天一張水籤，親手放進水池，籤詩才會浮現；和朋友一起打造自己的星星空間</div><div><b>4 我的頁面</b>查看地圖、朋友與星星瓶</div></div><p class="note">本期活動（五月期中考）只會抽到五月的星座，其餘星座以淡色顯示。</p></div><button class="btn p" id="ix">關閉</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CATS=['學業','健康','友情','愛情'];
@@ -324,7 +328,7 @@ let S={ph:1,lit:{},pend:null,jars:[],pub:true};try{Object.assign(S,JSON.parse(lo
 const save=()=>{try{localStorage.setItem('calpis_v3',JSON.stringify(S))}catch(e){}};
 if(S.coins===undefined)S.coins=0;S.rw=S.rw||{};S.stk=S.stk||[];S.room=S.room||{c:0,ph:[],wish:[]};S.dp=S.dp||0;S.t0=S.t0||Date.now();S.bl=S.bl||{};if(!S.bl['我'])S.bl['我']=[{from:'小宇',text:'期中考加油，你一定可以！',t:S.t0-2*864e5},{from:'阿喬',text:'謝謝你上次陪我讀書，永遠的好朋友',t:S.t0-9*864e5}];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const updCoin=()=>{$('#coin').textContent='星星代幣 ★ '+S.coins+'｜購買可爾必思、新增好友、第一次拍完星星拍貼，都能得到 1 個'};
+const updCoin=()=>{$('#coin').textContent='星星代幣 ★ '+S.coins+'｜購買可爾必思、新增好友、第一次拍完星星拍貼、每天玩一局遊樂場，都能得到 1 個'};
 function addCoin(){S.coins++;save();updCoin()}
 function showMsg(h,btn){$('#m').innerHTML='<div class="box">'+h+(btn||'')+'<button class="btn" id="cx">關閉</button></div>';$('#mo').classList.add('on');$('#cx').onclick=shut;$$('#m [data-g]').forEach(b=>b.onclick=()=>{shut();go(b.dataset.g)})}
 function buy(n){const real=new Date().getDate()===7||S.d7;addCoin();let m='<h2>已登記購買 '+n+' 瓶</h2><p>獲得 1 個星星代幣！到首頁按「進入星河地圖」點星星。</p>';
@@ -359,14 +363,14 @@ addEventListener('pointerdown',e=>{if(!e.target.closest('button,.ov,nav,.hit,.ca
 // ===== 頁面 =====
 function go(v){V=v;focusStar=null;updCoin();flow=null;$$('nav button').forEach(b=>b.classList.remove('pulse'));$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v_'+v));$$('nav button[data-v]').forEach(b=>b.classList.toggle('a',b.dataset.v===v));$('#hp').textContent=`${PH[S.ph].n}｜${PH[S.ph].t}`;
 if(v==='map')renderMap();
-if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='pool')renderPool();if(v==='me')renderMe()}
+if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='game'){const f=$('#gframe');if(!f.src)f.src='games.html';gameMsg()}if(v==='pool')renderPool();if(v==='me')renderMe()}
 $$('nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));$$('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
 const shut=()=>$('#mo').classList.remove('on');
 $('#enter').onclick=enterMap;$('#ni').onclick=$('#ni2').onclick=()=>$('#io').classList.add('on');$('#ix').onclick=()=>{$('#io').classList.remove('on');window.stopCam&&stopCam()};
 function enterMap(){go('map');
 if(S.pend&&!S.pend.lit){showCons(S.pend.c,S.pend.d);return}
 if(S.pend&&S.pend.lit)S.pend=null;
-if(S.coins<1){showMsg('<h2>還沒有星星代幣</h2><p>有三種方式可以點星星：<br>1. 購買一瓶可爾必思，掃描瓶蓋<br>2. 新增好友<br>3. 第一次拍完星星拍貼</p>','<button class="btn p" data-g="sticker">去拍星星拍貼</button>');return}
+if(S.coins<1){showMsg('<h2>還沒有星星代幣</h2><p>有三種方式可以點星星：<br>1. 購買一瓶可爾必思，掃描瓶蓋<br>2. 新增好友<br>3. 第一次拍完星星拍貼<br>4. 每天玩一局遊樂場</p>','<button class="btn p" data-g="sticker">去拍星星拍貼</button><button class="btn" data-g="game">去玩遊樂場</button>');return}
 S.coins--;save();updCoin();if(!autoDraw()){S.coins++;save();updCoin()}}
 // --- 1 星河地圖 ---
 function renderMap(){const nl=Object.keys(S.lit).length,ok=NM.map((_,i)=>i).filter(i=>vis(i,mo));
@@ -603,5 +607,13 @@ $('#bsave').onclick=()=>{if(!bph.some(Boolean)){msg('先拍幾張照片再收藏
 showMsg(got?'<h2>已收藏拍貼！</h2><p><b>獲得 1 個星星代幣 ★</b></p><p>前往首頁按「點星星」，用代幣點亮一顆星星。</p>':'<h2>已收藏拍貼！</h2><p>到「我的頁面」可以看到，還能掛上星星小房間的照片牆。</p><p class="note">星星代幣只會在第一次集滿四格並收藏時獲得。</p>','<button class="btn p" data-g="home">前往首頁點星星</button>')};
 thumbs();draw();tray()})();
 
+
+// ===== 遊樂場：小遊戲回報分數，每天第一局送 1 個星星代幣 =====
+function gameMsg(){$('#gmsg').textContent=S.gameDay===tdk()?'今天的遊戲代幣已經領過了，明天再來！':'今天還沒領遊戲代幣：玩完任一局就能得到 1 個 ★'}
+addEventListener('message',e=>{const d=e.data||{};const f=$('#gframe');if(!f||e.source!==f.contentWindow)return;
+ if(d.type==='calpis-game-height'&&d.h>300)f.style.height=Math.ceil(d.h)+'px';
+ if(d.type==='calpis-game-focus'){const sec=$('#v_game'),top=f.getBoundingClientRect().top-sec.getBoundingClientRect().top+sec.scrollTop;sec.scrollTo({top:top+(Number(d.y)||0)-12,behavior:'smooth'})}
+ if(d.type==='calpis-game'&&d.score>0&&S.gameDay!==tdk()){S.gameDay=tdk();addCoin();save();gameMsg();
+  showMsg(`<h2>獲得 1 個星星代幣 ★</h2><p>你在「${esc(String(d.name||'小遊戲'))}」拿到 ${Number(d.score)||0} 分！</p><p>到首頁按「點星星」，用代幣點亮一顆星星。</p>`,'<button class="btn p" data-g="home">前往首頁點星星</button>')}});
 go('home');$('#io').classList.add('on');
 </script></body></html>
