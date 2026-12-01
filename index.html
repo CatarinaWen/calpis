@@ -199,6 +199,12 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 .wkn span{font-size:13px;font-weight:700}.wkn b{font-size:28px;line-height:1.2}.wkn small{font-size:13px}
 .wks{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.wks span{flex:none;display:flex;flex-direction:column;align-items:center;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:4px 10px}
 .wks em{font-style:normal;font-size:11px;opacity:.8}.wks .now{background:#FFD54A;color:#3a2a00;border-color:#FFD54A;font-weight:700}.wks .sel:not(.now){border-color:#fff;background:rgba(0,191,255,.35)}
+
+/* 活動期間 */
+.gate{width:min(520px,100%);margin:30px auto;background:rgba(0,40,90,.92);border:1.5px solid var(--sky);border-radius:24px;padding:22px 18px;box-shadow:0 0 40px rgba(0,191,255,.4)}
+.v.closed>*:not(.gate){display:none!important}.v:not(.closed)>.gate{display:none}
+.sched{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:10px 0;padding:8px 14px;border-radius:14px;background:rgba(0,48,96,.7);border:1px solid rgba(0,191,255,.5);font-size:14px}
+.sched span{font-size:13px;color:#FFE08A}.sched.on span{color:#3DDC84}
 </style></head>
 <body>
 <canvas id="cv"></canvas>
@@ -209,7 +215,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <div class="hl"><div id="hp" class="note"></div><h1>一起點亮<br>屬於我們的星河</h1>
 <p>每一瓶可爾必思，都是點亮一顆星星的機會。</p>
 <div><button class="btn p" id="enter">點星星</button><button class="btn" data-g="sticker">星星拍貼</button><button class="btn" id="ni2">了解活動</button></div><div class="note" id="coin"></div>
-<div class="note">Demo 模式｜瓶蓋代碼 CP-DEMO-0001（日後由 QR Code 帶入）</div></div>
+<div class="sched" id="sched"></div><div class="note">Demo 模式｜瓶蓋代碼 CP-DEMO-0001（日後由 QR Code 帶入）</div><div class="demo" id="simd" hidden></div></div>
 <div class="hr"><svg viewBox="0 0 120 340" id="hb" aria-label="可爾必思 Water 瓶"></svg></div>
 </section>
 <section class="v" id="v_map"><h2>星河地圖｜88 星座</h2><p id="mp"></p><div class="chips" id="mc"></div>
@@ -218,7 +224,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <section class="v" id="v_pool"><h2>星星水池</h2><p>每天一張水籤：親手把籤紙拖進水池，泡在水裡，籤詩才會浮現。水面漂浮著大家收藏的星星瓶，每個星星瓶下方是主人的名字；好友越多，星星瓶越亮。點一下星星瓶，走進他的星星小房間，看照片牆、星星牆，還能留一瓶星星祝福給他。</p><div id="pf"></div><div class="pool" id="pl"></div></section>
 <section class="v" id="v_me"><h2>我的頁面</h2><div id="pub"></div><div id="cps"></div><button class="btn p" id="myroom">進入我的星星小房間</button>
 <h3 id="m1"></h3><div class="grid" id="mg"></div><h3>朋友的點亮</h3><div class="af"><input id="fn" maxlength="6" inputmode="numeric" placeholder="輸入朋友 PIN 碼" aria-label="朋友 PIN 碼"><button class="btn p" id="fa">新增好友</button></div><div class="af"><span id="mypin"></span><button class="btn" id="sp">轉傳我的 PIN 碼</button></div><div class="note" id="fm"></div><div id="fr"></div><h3>我的拍貼</h3><div class="stk" id="stk"></div><h3 id="jh">可爾必思星星瓶</h3><div id="jr"></div></section>
-<section class="v" id="v_game"><h2>每週限時挑戰</h2><p>每週只開放一個遊戲，週一 00:00 換新挑戰。本週全台排行榜前三名，可以獲得可爾必思<b>兩瓶 77 折</b>優惠券！</p><div class="wkg" id="wkg"></div><div class="lb" id="lb"></div><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="點點星河 每週限時挑戰" loading="lazy" allow="autoplay"></iframe><div class="demo" id="gdemo"></div></section>
+<section class="v" id="v_game"><h2>每週限時挑戰</h2><p>每週只開放一個遊戲，週一 00:00 換新挑戰。本週全台排行榜前三名，可以獲得可爾必思<b>兩瓶 77 折</b>優惠券！</p><div class="wkg" id="wkg"></div><div class="lb" id="lb"></div><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="點點星河 每週限時挑戰" loading="lazy" allow="autoplay"></iframe></section>
 <section class="v" id="v_sticker"><h2>星星拍貼</h2><p>選一款模板，拍照或上傳照片，拍滿四格就能收藏！點一下畫面上的格子，可以選擇要拍或要換的那一格。每個月都有不同的限定框。</p>
 <div class="note" style="opacity:1">點選下面的預覽，切換拍貼外框｜<b id="mnow"></b></div><div class="tpl" id="tpl"></div><canvas id="bc"></canvas>
 <div class="bar"><label class="btn p">拍照<input type="file" id="bcap" accept="image/*" capture="user" hidden></label><label class="btn">上傳照片<input type="file" id="bup" accept="image/*" multiple hidden></label></div>
@@ -229,6 +235,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 </main>
 <div class="ov" id="mo"><div id="m"></div></div>
 <div class="ov" id="io"><div class="box wide"><div id="t1"><h2>參與方式</h2><div class="steps"><div style="flex-basis:260px"><b>1 三種方式點星星</b><br>① 購買一瓶可爾必思，掃描瓶蓋<br>② 新增好友<br>③ 第一次拍完星星拍貼（只有第一次）<br><small>每項各得 1 個星星代幣，到首頁按「進入星河地圖」點星星</small></div><div><b>2 抽星星</b>點亮一顆本月或本期活動中限定星座的星星</div><div><b>3 星星水池</b>每天一張水籤，親手放進水池，籤詩才會浮現；和朋友一起打造自己的星星空間</div><div><b>4 我的頁面</b>查看地圖、朋友與星星瓶</div></div><p class="note">本期活動（五月期中考）只會抽到五月的星座，其餘星座以淡色顯示。</p></div><button class="btn p" id="ix">關閉</button></div></div>
+<script src="frames.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CATS=['學業','健康','友情','愛情'];
@@ -353,12 +360,16 @@ const STORY=NM.map(x=>ST[x.n]||'');
 const vis=(i,m)=>NM[i].m===m;
 let S={ph:1,lit:{},pend:null,jars:[],pub:true};try{Object.assign(S,JSON.parse(localStorage.getItem('calpis_v3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('calpis_v3',JSON.stringify(S))}catch(e){}};
+// 活動期間（台灣時間）：2027/4/15 00:00 開放，6/30 23:59 結束。展示用的模擬日期只在網址加 ?demo=1 時出現。
+const OPEN=Date.UTC(2027,3,14,16),CLOSE=Date.UTC(2027,5,30,16);
+const NOW=()=>Date.now()+(S.simOff||0);
+const phase=()=>NOW()<OPEN?'pre':NOW()>=CLOSE?'post':'on';
 if(S.coins===undefined)S.coins=0;S.rw=S.rw||{};S.stk=S.stk||[];S.room=S.room||{c:0,ph:[],wish:[]};S.dp=S.dp||0;S.t0=S.t0||Date.now();S.bl=S.bl||{};if(!S.bl['我'])S.bl['我']=[{from:'小宇',text:'期中考加油，你一定可以！',t:S.t0-2*864e5},{from:'阿喬',text:'謝謝你上次陪我讀書，永遠的好朋友',t:S.t0-9*864e5}];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const updCoin=()=>{$('#coin').textContent='星星代幣 ★ '+S.coins+'｜購買可爾必思、新增好友、第一次拍完星星拍貼（只有第一次），都能得到 1 個'};
 function addCoin(){S.coins++;save();updCoin()}
 function showMsg(h,btn){$('#m').innerHTML='<div class="box">'+h+(btn||'')+'<button class="btn" id="cx">關閉</button></div>';$('#mo').classList.add('on');$('#cx').onclick=shut;$$('#m [data-g]').forEach(b=>b.onclick=()=>{shut();go(b.dataset.g)})}
-function buy(n){const real=new Date().getDate()===7||S.d7;addCoin();let m='<h2>已登記購買 '+n+' 瓶</h2><p>獲得 1 個星星代幣！到首頁按「進入星河地圖」點星星。</p>';
+function buy(n){const real=new Date(NOW()+8*36e5).getUTCDate()===7||S.d7;addCoin();let m='<h2>已登記購買 '+n+' 瓶</h2><p>獲得 1 個星星代幣！到首頁按「進入星河地圖」點星星。</p>';
 if(real){if(S.dp<7){S.dp++;(S.dpm=S.dpm||[])[S.dp-1]=dipMonth();m+='<p>今天是 7 號，北斗七星點亮第 '+S.dp+' 顆！</p>'}if(n>=2){S.cp='QQ77-'+Math.random().toString(36).slice(2,6).toUpperCase();m+='<p>兩瓶享七七折，優惠碼：<b>'+S.cp+'</b></p>'}}else m+='<p class="note">每月 7 日購買，才能點亮北斗七星、享兩瓶七七折。</p>';
 save();showMsg(m,'<button class="btn p" data-g="home">前往首頁點星星</button>');if(mo===13&&V==='map')renderDip()}
 if(!S.pin){S.pin=String(100000+Math.floor(Math.random()*900000));save()}
@@ -388,13 +399,17 @@ for(let k=0;k<50;k++){const u=((t-f.t0)*.3+k/50)%1,x=B(u,f.sx,f.cx,f.tx)+Math.si
 requestAnimationFrame(loop)}requestAnimationFrame(loop);
 addEventListener('pointerdown',e=>{if(!e.target.closest('button,.ov,nav,.hit,.card'))rip.push({x:e.clientX,y:e.clientY,t})});
 // ===== 頁面 =====
-function go(v){V=v;focusStar=null;updCoin();flow=null;$$('nav button').forEach(b=>b.classList.remove('pulse'));$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v_'+v));$$('nav button[data-v]').forEach(b=>b.classList.toggle('a',b.dataset.v===v));$('#hp').textContent=`${PH[S.ph].n}｜${PH[S.ph].t}`;
+const GATED=['map','pool','game','sticker'];
+function gate(v){const sec=$('#v_'+v);if(!sec)return false;let g=sec.querySelector(':scope>.gate');if(!g){g=document.createElement('div');g.className='gate';sec.prepend(g)}const ph=phase(),shut2=GATED.includes(v)&&ph!=='on';sec.classList.toggle('closed',shut2);
+ if(shut2){const ms=OPEN-NOW();g.innerHTML=ph==='pre'?`<h2>點點星河 4/15 正式開放</h2><p>先把可爾必思冰起來，4/15 一起點亮星河吧！</p><p class="note">活動期間：4/15（四）00:00 – 6/30（三）23:59</p>`:`<h2>點點星河已經結束了</h2><p>活動在 6/30 23:59 結束，謝謝你陪我們一起點亮星河！</p><p class="note">拿到的優惠券和拍貼，還可以在「我的頁面」查看。</p><button class="btn p" data-g="me">到我的頁面</button>`}return shut2}
+function go(v){V=v;focusStar=null;updCoin();flow=null;$$('nav button').forEach(b=>b.classList.remove('pulse'));$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v_'+v));$$('nav button[data-v]').forEach(b=>b.classList.toggle('a',b.dataset.v===v));$('#hp').textContent=`${PH[S.ph].n}｜${PH[S.ph].t}`;renderSched();
+if(gate(v)){window.stopCam&&stopCam();return}
 if(v==='map')renderMap();
 if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='game'){loadWeekGame();renderLB()}if(v==='me')renderCps();if(v==='pool')renderPool();if(v==='me')renderMe()}
 $$('nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));$$('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
 const shut=()=>$('#mo').classList.remove('on');
 $('#enter').onclick=enterMap;$('#ni').onclick=$('#ni2').onclick=()=>$('#io').classList.add('on');$('#ix').onclick=()=>{$('#io').classList.remove('on');window.stopCam&&stopCam()};
-function enterMap(){go('map');
+function enterMap(){go('map');if(phase()!=='on')return;
 if(S.pend&&!S.pend.lit){showCons(S.pend.c,S.pend.d);return}
 if(S.pend&&S.pend.lit)S.pend=null;
 if(S.coins<1){showMsg('<h2>還沒有星星代幣</h2><p>有三種方式可以點星星：<br>1. 購買一瓶可爾必思，掃描瓶蓋<br>2. 新增好友<br>3. 第一次拍完星星拍貼（只有第一次）</p>','<button class="btn p" data-g="sticker">去拍星星拍貼</button>');return}
@@ -438,7 +453,7 @@ const r9=rn(99),MOCK=NAMES_.map((who,i)=>{const c=Math.floor(r9()*NM.length);ret
 const slp=ms=>new Promise(r=>setTimeout(r,ms));
 function ringAt(px,py){const pl=$('#pl'),b=pl.getBoundingClientRect(),e=document.createElement('i');e.className='rp';e.style.left=(px-b.left)+'px';e.style.top=(py-b.top)+'px';pl.appendChild(e);setTimeout(()=>e.remove(),1500)}
 // 水籤：一天一張。玩家自己把籤紙拖進星星水池，泡在水裡時字才會慢慢浮現。
-const tdk=()=>{const d=new Date(Date.now()+(S.dOff||0)*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const tdk=()=>{const d=new Date(NOW()+(S.dOff||0)*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const mkToday=()=>S.mkd!==tdk();
 function prepMk(){if(S.mkp&&S.mkp.day===tdk())return S.mkp;let c,d;
 if(S.last){c=S.last.c;d=S.last.d}else{const u=NM.map((_,i)=>i).filter(i=>NM[i].m===ACT());c=u.length?u[Math.floor(Math.random()*u.length)]:0;d=Math.floor(Math.random()*GEO[c].P.length)}
@@ -482,7 +497,7 @@ const DIP=[[210,22],[172,38],[135,46],[100,56],[100,90],[42,86],[38,52]],DE=[[0,
 // 北斗七星：每顆星記住是幾月點亮的，不同月份顏色不同
 const DCOL=['','#FF5252','#FF8A3D','#FF8FB1','#FFE066','#4CD7A0','#C77DFF','#57BCF8','#00D1C1','#4C7DFF','#FFF3B0','#D4A373','#E8F7FF'];
 const MNAME=['','一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
-const dipMonth=()=>S.fm||new Date().getMonth()+1;
+const dipMonth=()=>S.fm||new Date(NOW()+8*36e5).getUTCMonth()+1;
 function dgc(x,y,r,col,k){return`<g transform="translate(${x},${y})"><circle r="${r*2.8}" fill="url(#dc${col.slice(1)})"/><circle r="${r}" fill="${col}" stroke="#fff" stroke-width="${r/6}"/>${IN.slice(0,3+k%4).map(q=>`<circle cx="${q[0]*r}" cy="${q[1]*r}" r="${q[2]*r}" fill="#fff"/>`).join('')}</g>`}
 function renderDip(){const k=Math.min(7,S.dp);S.dpm=S.dpm||[];for(let i=0;i<k;i++)if(!S.dpm[i])S.dpm[i]=dipMonth();
 const cols=[...new Set(S.dpm.slice(0,k))],defs=`<defs>${DCOL.slice(1).map(c=>`<radialGradient id="dc${c.slice(1)}"><stop offset="0" stop-color="${c}" stop-opacity=".85"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
@@ -539,21 +554,14 @@ const strip=Array.from({length:4},(_,i)=>[70,152+i*357,460,303]),grid=[[112,365,
 const BASE=[{n:'白底 4 格',w:600,h:1650,bg:'#fff',dot:SK,fr:SK,ink:NV,g:250,r:30,s:strip},{n:'深藍 4 格',w:600,h:1650,bg:NV,dot:LT,fr:'#fff',ink:'#fff',g:250,r:30,s:strip},{n:'白底 田字',w:1200,h:1640,bg:'#fff',dot:SK,fr:SK,ink:NV,g:265,r:32,s:grid},{n:'深藍 田字',w:1200,h:1640,bg:NV,dot:'#fff',fr:'#fff',ink:'#fff',g:265,r:32,s:grid}];
 // 每月限定框：b＝底版（0 白底4格、1 深藍4格、2 白底田字、3 深藍田字），t1／t2＝標語，ic＝圖示，acc＝點綴色
 const MF=[
-// 每月限定框：b＝格子排法（0／1 四格長條、2／3 田字），bg 底色、dot／dot2 水玉兩種顏色、fr 照片格底色、bd 格子外框、ink 字色、ic 混在水玉裡的當月小圖案
-{m:1,b:3,n:'一月・新年',bg:'#B71C1C',dot:'#FFD54A',dot2:'#FFE9A8',fr:'#FFF6E0',bd:'#FFD54A',ink:'#FFD54A',ic:'firework'},
-{m:2,b:0,n:'二月・元宵',bg:'#FFF1E0',dot:'#FF8A65',dot2:'#FFC1A6',fr:'#FFB199',bd:'#E65A3A',ink:'#C2410C',ic:'lantern'},
-{m:3,b:2,n:'三月・春日',bg:'#FFF0F5',dot:'#FF8FB1',dot2:'#8BD3A8',fr:'#FFC9DA',bd:'#FF6F9C',ink:'#C2185B',ic:'flower'},
-{m:4,b:2,n:'四月・兒童節',bg:'#FFF6CC',dot:'#57BCF8',dot2:'#FFB74D',fr:'#9AD8FF',bd:'#1B3F94',ink:'#1B3F94',ic:'plane'},
-{m:5,b:1,n:'五月・期中考',bg:'#E3F4EC',dot:'#3FA67F',dot2:'#9FD9C0',fr:'#FFFFFF',bd:'#3FA67F',ink:'#1F6E52',ic:'book'},
-{m:6,b:3,n:'六月・畢業季',bg:'#14275E',dot:'#FFD54A',dot2:'#FFFFFF',fr:'#FFFFFF',bd:'#FFD54A',ink:'#FFD54A',ic:'cap'},
-{m:7,b:2,n:'七月・可爾必思生日',bg:'#57BCF8',dot:'#FFFFFF',dot2:'#1B3F94',fr:'#FFFFFF',bd:'#1B3F94',ink:'#1B3F94',ic:'bottle'},
-{m:8,b:0,n:'八月・夏日',bg:'#FFF4CF',dot:'#FFA726',dot2:'#29B6F6',fr:'#FFD180',bd:'#F57C00',ink:'#E65100',ic:'sun'},
-{m:9,b:2,n:'九月・開學',bg:'#E6F0FF',dot:'#1B3F94',dot2:'#57BCF8',fr:'#1B3F94',bd:'#FFD54A',ink:'#1B3F94',ic:'star'},
-{m:10,b:3,n:'十月・中秋',bg:'#0B1340',dot:'#FFD54A',dot2:'#FFF3C4',fr:'#FFF3D6',bd:'#FFD54A',ink:'#FFD54A',ic:'moon'},
-{m:11,b:0,n:'十一月・期中考',bg:'#F1EAFB',dot:'#7C6FD6',dot2:'#C3B8F2',fr:'#C9BEF5',bd:'#5B4FC0',ink:'#4A3FA8',ic:'leaf'},
-{m:12,b:3,n:'十二月・聖誕跨年',bg:'#0F4C35',dot:'#FFFFFF',dot2:'#FF6B6B',fr:'#FFFFFF',bd:'#FF6B6B',ink:'#FFFFFF',ic:'snow'}];
-const TP=BASE.concat(MF.map(f=>Object.assign({},BASE[f.b],{n:f.n+'限定',lim:f.m,deco:f,bg:f.bg,dot:f.dot,dot2:f.dot2,fr:f.fr,bd:f.bd,ink:f.ink,ic:f.ic})));
-const curM=()=>S.fm||new Date().getMonth()+1,isOpen=t=>!t.lim||t.lim===curM();
+// 活動期間的每月限定框：4、5、6 月都使用設計好的圖片（frames.js）
+{m:4,n:'四月限定',img4:'apr4',img8:'apr8'},
+{m:5,n:'五月限定',img4:'may4',img8:'may8'},
+{m:6,n:'六月限定',img4:'jun4',img8:'jun8'}];
+const IMGS={};const imgReady=Promise.all(Object.entries(typeof FRAME_IMG==='object'?FRAME_IMG:{}).map(([k,u])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMGS[k]=i;r()};i.onerror=r;i.src=u})));
+const IMG4={w:1076,h:1522,s:[[88,331,429,389],[554,331,429,389],[88,762,429,389],[554,762,429,389]]},IMG8={w:1076,h:1522,s:[[61,64,429,283],[61,398,429,283],[61,732,429,283],[61,1066,429,283]],dup:525};
+const TP=BASE.concat(MF.flatMap(f=>f.img4?[Object.assign({},IMG4,{n:f.n+'・田字',lim:f.m,img:f.img4}),Object.assign({},IMG8,{n:f.n+'・八格',lim:f.m,img:f.img8})]:[Object.assign({},BASE[f.b],{n:f.n+'限定',lim:f.m,deco:f,bg:f.bg,dot:f.dot,dot2:f.dot2,fr:f.fr,bd:f.bd,ink:f.ink,ic:f.ic})]));
+const curM=()=>S.fm||new Date(NOW()+8*36e5).getUTCMonth()+1,isOpen=t=>!t.lim||t.lim===curM();
 let ti=0,sel=0,bph=[],SSEL=null;const STK=[];const bc=$('#bc'),tl=$('#tpl'),msg=s=>$('#bmsg').textContent=s||'';
 
 // ---- 圖示（限定框裝飾與離線貼紙共用） ----
@@ -581,7 +589,11 @@ function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,
 function deco(x,t){const d=t.deco;if(!d)return;const is=t.w*(t.w>800?.06:.085);
 t.s.forEach(([a,b,w,h],i)=>{if(i===0)icon(x,d.ic,a+is*.15,b+is*.15,is,t.dot,t.dot2);if(i===t.s.length-1)icon(x,d.ic,a+w-is*.15,b+h-is*.15,is,t.dot,t.dot2)});
 }
-function render(t,p,cv,hl,np,showSel){const x=cv.getContext('2d');cv.width=t.w;cv.height=t.h;x.fillStyle=t.bg;x.fillRect(0,0,t.w,t.h);x.fillStyle=t.dot;
+function render(t,p,cv,hl,np,showSel){if(t.img){const x=cv.getContext('2d');cv.width=t.w;cv.height=t.h;const I=IMGS[t.img];if(I)x.drawImage(I,0,0,t.w,t.h);else{x.fillStyle='#eee';x.fillRect(0,0,t.w,t.h)}
+ t.s.forEach(([a,b,w,h],i)=>{const q=p[i];[0].concat(t.dup?[t.dup]:[]).forEach(d=>{if(q){const k=Math.max(w/q.width,h/q.height),sw=w/k,sh2=h/k;x.drawImage(q,(q.width-sw)/2,(q.height-sh2)/2,sw,sh2,a+d,b,w,h)}});
+  if(hl===i){x.strokeStyle='#FFD54A';x.lineWidth=10;x.setLineDash([24,16]);x.strokeRect(a-5,b-5,w+10,h+10);x.setLineDash([]);x.fillStyle='#FFD54A';x.beginPath();x.arc(a+34,b+34,26,0,7);x.fill();x.fillStyle='#003060';x.font='900 30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,a+34,b+35)}});
+ if(np)return;STK.forEach((s,i)=>{const w=s.fw*t.w,h=w*s.c.height/s.c.width;x.save();x.translate(s.fx*t.w,s.fy*t.h);x.rotate(s.r);x.drawImage(s.c,-w/2,-h/2,w,h);if(showSel&&i===SSEL){x.strokeStyle='#FFD54A';x.lineWidth=6;x.setLineDash([18,12]);x.strokeRect(-w/2-8,-h/2-8,w+16,h+16);x.setLineDash([])}x.restore()});return}
+const x=cv.getContext('2d');cv.width=t.w;cv.height=t.h;x.fillStyle=t.bg;x.fillRect(0,0,t.w,t.h);x.fillStyle=t.dot;
 let k=0;for(let r=0,y=t.g/2;y<t.h+t.g;r++,y+=t.g*.866)for(let X=r%2?t.g/2:0;X<t.w+t.g;X+=t.g,k++){if(t.ic&&k%3===1){icon(x,t.ic,X,y,t.r*2.8,t.dot2,t.dot)}else{x.fillStyle=t.dot2&&r%2?t.dot2:t.dot;x.beginPath();x.arc(X,y,t.r,0,7);x.fill()}}
 t.s.forEach(([a,b,w,h],i)=>{if(t.bd){x.fillStyle=t.bd;x.fillRect(a-10,b-10,w+20,h+20)}x.fillStyle=t.fr;x.fillRect(a,b,w,h);const q=p[i];if(q){const k=Math.max(w/q.width,h/q.height),sw=w/k,sh2=h/k;x.drawImage(q,(q.width-sw)/2,(q.height-sh2)/2,sw,sh2,a,b,w,h)}
 if(hl===i){x.strokeStyle='#FFD54A';x.lineWidth=12;x.setLineDash([24,16]);x.strokeRect(a-6,b-6,w+12,h+12);x.setLineDash([]);x.fillStyle='#FFD54A';x.beginPath();x.arc(a+36,b+36,28,0,7);x.fill();x.fillStyle='#003060';x.font='900 32px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,a+36,b+37)}});
@@ -591,7 +603,7 @@ if(np)return;STK.forEach((s,i)=>{const w=s.fw*t.w,h=w*s.c.height/s.c.width;x.sav
  if(showSel&&i===SSEL){x.strokeStyle='#FFD54A';x.lineWidth=6;x.setLineDash([18,12]);x.strokeRect(-w/2-8,-h/2-8,w+16,h+16);x.setLineDash([])}x.restore()})}
 const draw=()=>render(TP[ti],bph,bc,SSEL===null?sel:-1,0,true);
 const order=()=>{const m=curM(),lim=TP.map((t,i)=>i).filter(i=>TP[i].lim);return[0,1,2,3].concat(lim.filter(i=>TP[i].lim===m),lim.filter(i=>TP[i].lim!==m))};
-function thumbs(){const mf=MF[curM()-1];$('#mnow').textContent=`本月限定：${mf.n}`;
+function thumbs(){const mf=MF.find(f=>f.m===curM());$('#mnow').textContent=mf?`本月限定：${mf.n}`:'';
 tl.innerHTML=order().map(i=>{const t=TP[i],op=isOpen(t);return`<button class="tp${i===ti?' on':''}${op?'':' lk'}" data-i="${i}"><canvas></canvas>${t.n}${t.lim?`<small>${op?'本月限定':t.lim+' 月限定'}</small>`:''}</button>`}).join('');
 tl.querySelectorAll('.tp').forEach(b=>render(TP[+b.dataset.i],[],b.querySelector('canvas'),-1,1))}
 tl.onclick=e=>{const b=e.target.closest('.tp');if(!b)return;const t=TP[+b.dataset.i];if(!isOpen(t)){msg(`「${t.n}」只在 ${t.lim} 月開放，${t.lim} 月再來拍吧！`);return}ti=+b.dataset.i;thumbs();draw();msg()};
@@ -643,30 +655,30 @@ window.stDraw=()=>{thumbs();draw();tray();if(!$('#bmsg').textContent)msg('點一
 function done(){return bph.filter(Boolean).length>3?'四格都滿了！可以加貼紙、收藏拍貼（第一次收藏可得星星代幣）或下載':''}
 $('#bsave').onclick=()=>{if(!bph.some(Boolean)){msg('先拍幾張照片再收藏吧');return}const o=document.createElement('canvas');render(TP[ti],bph,o,-1,0,false);const k=420/o.width,c=document.createElement('canvas');c.width=420;c.height=Math.round(o.height*k);c.getContext('2d').drawImage(o,0,0,c.width,c.height);S.stk.unshift({id:Date.now().toString(36),u:c.toDataURL('image/jpeg',.82),t:Date.now()});S.stk=S.stk.slice(0,12);const got=bph.filter(Boolean).length>3&&!S.rw.photo;if(got){S.rw.photo=1;addCoin()}save();msg('已收藏到「我的頁面」');
 showMsg(got?'<h2>已收藏拍貼！</h2><p><b>獲得 1 個星星代幣 ★</b></p><p>前往首頁按「點星星」，用代幣點亮一顆星星。</p>':'<h2>已收藏拍貼！</h2><p>到「我的頁面」可以看到，還能掛上星星小房間的照片牆。</p><p class="note">星星代幣只會在第一次集滿四格並收藏時獲得。</p>','<button class="btn p" data-g="home">前往首頁點星星</button>')};
-thumbs();draw();tray()})();
+thumbs();draw();tray();imgReady.then(()=>{thumbs();draw()})})();
 
 
 // ===== 遊樂場：每週全台排行榜，前三名得「兩瓶 77 折」優惠券 =====
 // 部署到 Netlify 時連到真的後台 netlify/functions/leaderboard.mjs；後台連不上（例如直接開檔案）時，改用展示資料。
 const LB_API='/.netlify/functions/leaderboard';
-// 每週輪替的遊戲（順序要和 netlify/functions/leaderboard.mjs 一樣）；從 2026/11/30（週一，台灣時間）開始輪
+// 每週輪替的遊戲（順序要和 netlify/functions/leaderboard.mjs 一樣）；以 2027/4/12（週一）那週為第一週，4/15 開放，6/30 結束
 const ROT=[['relay','大隊接力'],['stand','可爾必思攤位'],['catch','水玉接接樂'],['merge','合成大水玉'],['beat','水玉節奏'],['share','一瓶分五杯']];
-const ROT0=Date.UTC(2026,10,29,16),WK=7*864e5;
-const wkIdx=(t=Date.now())=>Math.floor((t-ROT0)/WK);
+const ROT0=Date.UTC(2027,3,11,16),WK=7*864e5;
+const wkIdx=(t=NOW())=>Math.floor((t-ROT0)/WK);
 const gameOf=i=>ROT[((i%ROT.length)+ROT.length)%ROT.length];
 const md=t=>{const d=new Date(t+8*36e5);return`${d.getUTCMonth()+1}/${d.getUTCDate()}`};
-let PREV=0; // 展示用：預覽之後的週（0＝本週）
-function loadWeekGame(){const i=wkIdx(),[id,nm]=gameOf(i+PREV),f=$('#gframe'),src='games.html?only='+id;if(!f.src.endsWith(src))f.src=src;
- $('#wkg').innerHTML=`<div class="wkn"><span>${PREV?`第 ${PREV} 週後的挑戰（練習模式，不列入排名）`:'本週限時挑戰'}</span><b>${nm}</b><small>${md(ROT0+(i+PREV)*WK)} – ${md(ROT0+(i+PREV)*WK+6*864e5)}</small></div>
- <div class="wks">${Array.from({length:6},(_,k)=>{const[g2,n2]=gameOf(i+k);return`<span class="${k===0?'now':''}${k===PREV?' sel':''}"><em>${k?md(ROT0+(i+k)*WK):'本週'}</em>${n2}</span>`}).join('')}</div>`;
- $('#gdemo').innerHTML=`展示用：預覽之後幾週的遊戲 <select id="gpv">${Array.from({length:6},(_,k)=>`<option value="${k}"${k===PREV?' selected':''}>${k?`${k} 週後・${gameOf(i+k)[1]}`:`本週・${gameOf(i)[1]}`}</option>`).join('')}</select>`;
- $('#gpv').onchange=e=>{PREV=+e.target.value;loadWeekGame()}}
+const wkS=i=>Math.max(OPEN,ROT0+i*WK),wkE=i=>Math.min(CLOSE,ROT0+(i+1)*WK)-864e5;
+// 遊戲只在活動期間開放，不能提前練習
+function loadWeekGame(){const f=$('#gframe'),i=wkIdx(),[id,nm]=gameOf(i),src='games.html?only='+id;if(!f.src.endsWith(src))f.src=src;
+ const n=Math.min(6,Math.ceil((CLOSE-ROT0)/WK)-i);
+ $('#wkg').innerHTML=`<div class="wkn"><span>本週限時挑戰</span><b>${nm}</b><small>${md(wkS(i))} – ${md(wkE(i))}</small></div>
+ <div class="wks">${Array.from({length:n},(_,k)=>`<span class="${k===0?'now':''}"><em>${k?md(wkS(i+k)):'本週'}</em>${k?'？？？':gameOf(i)[1]}</span>`).join('')}</div>`}
 let GLIST=[],GSEL=null,LIVE=null,LBC={};S.gw=S.gw||{};S.gcp=S.gcp||[];S.gset=S.gset||{};
 if(!S.pid){S.pid=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):Math.random().toString(36).slice(2)+Date.now().toString(36));save()}
-const wkKey=()=>{const d=new Date(Date.now()+8*36e5),t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')};
-const wkEnd=()=>{const d=new Date(Date.now()+8*36e5),day=d.getUTCDay()||7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+8-day)-8*36e5};
-const wkLeft=e=>{const ms=Math.max(0,(e||wkEnd())-Date.now());return`${Math.floor(ms/864e5)} 天 ${Math.floor(ms%864e5/36e5)} 小時`};
-async function api(opt){if(location.protocol==='file:')throw 0;const r=await fetch(LB_API+(opt.q||''),opt.body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(opt.body)}:{});const j=await r.json();if(r.status===404||r.status>=500)throw j;return j}
+const wkKey=()=>{const d=new Date(NOW()+8*36e5),t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')};
+const wkEnd=()=>{const d=new Date(NOW()+8*36e5),day=d.getUTCDay()||7;return Math.min(CLOSE,Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+8-day)-8*36e5)};
+const wkLeft=e=>{const ms=Math.max(0,(e||wkEnd())-NOW());return`${Math.floor(ms/864e5)} 天 ${Math.floor(ms%864e5/36e5)} 小時`};
+async function api(opt){if(location.protocol==='file:'||S.simOff)throw 0;const r=await fetch(LB_API+(opt.q||''),opt.body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(opt.body)}:{});const j=await r.json();if(r.status===404||r.status>=500)throw j;return j}
 // 展示資料（後台連不上時）
 const SCH=['台北','新竹','台中','台南','高雄','花蓮','宜蘭','桃園','嘉義','屏東','基隆','彰化'],FNM=['小宇','阿喬','Mina','子晴','Ken','小葵','阿哲','Yuri','Leo','小米','柏宇','Yuki','可可','阿凱','Mia','小安','睿睿','Joe','芊芊','大頭'];
 function demoBoard(gid){const w=wkKey(),me=(S.gw[w]||{})[gid],info=GLIST.find(x=>x.id===gid)||{},low=me?me.low:!!info.low,r=rn(hs(w+gid)),a=me?me.a:(low?30:200);
@@ -701,5 +713,12 @@ addEventListener('message',e=>{const d=e.data||{};const f=$('#gframe');if(!f||e.
  if(d.type==='calpis-game'&&Number(d.score)>0){const w=wkKey(),gid=String(d.game),sc=Number(d.score),low=!!d.low,o=(S.gw[w]=S.gw[w]||{})[gid];
   if(!o||(low?sc<o.score:sc>o.score))S.gw[w][gid]={score:sc,low,unit:String(d.unit||''),a:o?o.a:sc};save();GSEL=gid;
   submitScore(gid,sc,low).then(r=>{renderLB();const rk=r&&r.rank?r.rank:(demoBoard(gid).me||{}).rank;$('#gmsg').textContent=`已記錄「${d.name||''}」本週成績，目前全台第 ${rk} 名${rk<=3?'，前三名可拿兩瓶 77 折！':''}`})}});
+document.addEventListener('click',e=>{const b=e.target.closest('.gate [data-g]');if(b)go(b.dataset.g)});
+function renderSched(){const ph=phase(),el=$('#sched');if(!el)return;el.innerHTML=`<b>活動期間 4/15（四）– 6/30（三）</b><span>${ph==='pre'?'4/15 開放':ph==='on'?'● 活動進行中':'活動已結束'}</span>`;el.className='sched '+ph}
+if(new URLSearchParams(location.search).has('demo')){const d=$('#simd');d.hidden=false;const cur=new Date(NOW()+8*36e5).toISOString().slice(0,10);
+ d.innerHTML=`展示用：模擬日期 <input type="date" id="simdt" value="${cur}" min="2027-04-01" max="2027-07-10"> <button class="btn" id="simclr">回到今天</button>`;
+ $('#simdt').onchange=e=>{const v=e.target.value;if(!v)return;S.simOff=Date.parse(v+'T12:00:00+08:00')-Date.now();save();location.reload()};
+ $('#simclr').onclick=()=>{S.simOff=0;save();location.reload()}}
+claimCoupons();
 go('home');$('#io').classList.add('on');
 </script></body></html>
