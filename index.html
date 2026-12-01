@@ -172,6 +172,22 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 
 /* 遊樂場（小遊戲嵌入） */
 #v_game>*{flex:none}#gframe{width:min(1100px,100%);height:1700px;border:0;border-radius:20px;background:#fffdf7;box-shadow:0 0 30px rgba(0,191,255,.35);margin-top:8px}
+
+/* 遊樂場排行榜、我的優惠券 */
+.lb{width:min(720px,100%);background:rgba(0,40,90,.85);border:1.5px solid var(--sky);border-radius:20px;padding:12px 14px;margin:6px 0;text-align:left}
+.lbh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}.lbh b{font-size:18px}.lbh span{font-size:13px;color:#FFE08A}
+.lbg{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.lbg .chip{flex:none;padding:5px 12px;font-size:13px}
+.lbl{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px}.lbl li{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:8px;align-items:center;background:rgba(255,255,255,.08);border-radius:10px;padding:5px 10px;font-size:14px}
+.lbl li b{font-size:16px;text-align:center}.lbl li.top b{color:#FFD54A}.lbl li em{font-style:normal;font-variant-numeric:tabular-nums}.lbl li i{font-style:normal;font-size:11px;background:#FFD54A;color:#4a3300;border-radius:99px;padding:0 7px}
+.lbl li.me{background:rgba(0,191,255,.45);border:1.5px solid #fff}.lbs{font-size:14px;margin:6px 0;max-width:none}
+.cpl{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:6px;width:min(520px,100%);text-align:left}.cpl li{background:rgba(255,213,74,.16);border:1.5px dashed #FFD54A;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.6}.cpl code{font-size:16px;letter-spacing:.1em;color:#FFE08A}
+/* 可爾必思瓶子：會自己動（平順、不閃爍） */
+.hr svg{animation:hfloat 6s ease-in-out infinite;will-change:transform;transform-origin:50% 100%}
+@keyframes hfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+.jar{animation-name:jfloat!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important;animation-direction:normal!important;will-change:transform;transform-origin:50% 80%}
+@keyframes jfloat{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(5px,-7px) rotate(1deg)}50%{transform:translate(9px,-2px) rotate(4deg)}75%{transform:translate(4px,-9px) rotate(0deg)}}
+.jc .jar,.gb{animation:none!important}
+@media (prefers-reduced-motion:reduce){.hr svg,.jar{animation:none!important}}
 </style></head>
 <body>
 <canvas id="cv"></canvas>
@@ -189,9 +205,9 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <div id="fb"><button class="btn p" data-g="pool">今天的水籤在星星水池等你，點擊前往</button></div>
 <div id="dip"></div><div class="sky" id="grid"></div></section>
 <section class="v" id="v_pool"><h2>星星水池</h2><p>每天一張水籤：親手把籤紙拖進水池，泡在水裡，籤詩才會浮現。水面漂浮著大家收藏的星星瓶，每個星星瓶下方是主人的名字；好友越多，星星瓶越亮。點一下星星瓶，走進他的星星小房間，看照片牆、星星牆，還能留一瓶星星祝福給他。</p><div id="pf"></div><div class="pool" id="pl"></div></section>
-<section class="v" id="v_me"><h2>我的頁面</h2><div id="pub"></div><button class="btn p" id="myroom">進入我的星星小房間</button>
+<section class="v" id="v_me"><h2>我的頁面</h2><div id="pub"></div><div id="cps"></div><button class="btn p" id="myroom">進入我的星星小房間</button>
 <h3 id="m1"></h3><div class="grid" id="mg"></div><h3>朋友的點亮</h3><div class="af"><input id="fn" maxlength="6" inputmode="numeric" placeholder="輸入朋友 PIN 碼" aria-label="朋友 PIN 碼"><button class="btn p" id="fa">新增好友</button></div><div class="af"><span id="mypin"></span><button class="btn" id="sp">轉傳我的 PIN 碼</button></div><div class="note" id="fm"></div><div id="fr"></div><h3>我的拍貼</h3><div class="stk" id="stk"></div><h3 id="jh">可爾必思星星瓶</h3><div id="jr"></div></section>
-<section class="v" id="v_game"><h2>可爾必思遊樂場</h2><p>十三個小遊戲：大隊接力、撕包裝、彈瓶蓋、乾杯、調飲、擺攤、合成大水玉……每天第一次玩完一局，就能得到 1 個星星代幣！</p><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="可爾必思遊樂場" loading="lazy" allow="autoplay"></iframe></section>
+<section class="v" id="v_game"><h2>可爾必思遊樂場</h2><p>十三個小遊戲：大隊接力、撕包裝、彈瓶蓋、乾杯、調飲、擺攤、合成大水玉……每週全台排行榜前三名，可以獲得可爾必思<b>兩瓶 77 折</b>優惠券！</p><div class="lb" id="lb"></div><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="可爾必思遊樂場" loading="lazy" allow="autoplay"></iframe></section>
 <section class="v" id="v_sticker"><h2>星星拍貼</h2><p>選一款模板，拍照或上傳照片，拍滿四格就能收藏！點一下畫面上的格子，可以選擇要拍或要換的那一格。每個月都有不同的限定框。</p>
 <div class="note" style="opacity:1">點選下面的預覽，切換拍貼外框｜<b id="mnow"></b></div><div class="tpl" id="tpl"></div><canvas id="bc"></canvas>
 <div class="bar"><label class="btn p">拍照<input type="file" id="bcap" accept="image/*" capture="user" hidden></label><label class="btn">上傳照片<input type="file" id="bup" accept="image/*" multiple hidden></label></div>
@@ -201,7 +217,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <div class="demo">展示用：切換月份看限定框 <select id="mdemo" aria-label="切換月份"></select></div></section>
 </main>
 <div class="ov" id="mo"><div id="m"></div></div>
-<div class="ov" id="io"><div class="box wide"><div id="t1"><h2>參與方式</h2><div class="steps"><div style="flex-basis:260px"><b>1 三種方式點星星</b><br>① 購買一瓶可爾必思，掃描瓶蓋<br>② 新增好友<br>③ 第一次拍完星星拍貼<br>④ 每天玩一局遊樂場<br><small>每項各得 1 個星星代幣，到首頁按「進入星河地圖」點星星</small></div><div><b>2 抽星星</b>點亮一顆本月或本期活動中限定星座的星星</div><div><b>3 星星水池</b>每天一張水籤，親手放進水池，籤詩才會浮現；和朋友一起打造自己的星星空間</div><div><b>4 我的頁面</b>查看地圖、朋友與星星瓶</div></div><p class="note">本期活動（五月期中考）只會抽到五月的星座，其餘星座以淡色顯示。</p></div><button class="btn p" id="ix">關閉</button></div></div>
+<div class="ov" id="io"><div class="box wide"><div id="t1"><h2>參與方式</h2><div class="steps"><div style="flex-basis:260px"><b>1 三種方式點星星</b><br>① 購買一瓶可爾必思，掃描瓶蓋<br>② 新增好友<br>③ 第一次拍完星星拍貼（只有第一次）<br><small>每項各得 1 個星星代幣，到首頁按「進入星河地圖」點星星</small></div><div><b>2 抽星星</b>點亮一顆本月或本期活動中限定星座的星星</div><div><b>3 星星水池</b>每天一張水籤，親手放進水池，籤詩才會浮現；和朋友一起打造自己的星星空間</div><div><b>4 我的頁面</b>查看地圖、朋友與星星瓶</div></div><p class="note">本期活動（五月期中考）只會抽到五月的星座，其餘星座以淡色顯示。</p></div><button class="btn p" id="ix">關閉</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CATS=['學業','健康','友情','愛情'];
@@ -328,7 +344,7 @@ let S={ph:1,lit:{},pend:null,jars:[],pub:true};try{Object.assign(S,JSON.parse(lo
 const save=()=>{try{localStorage.setItem('calpis_v3',JSON.stringify(S))}catch(e){}};
 if(S.coins===undefined)S.coins=0;S.rw=S.rw||{};S.stk=S.stk||[];S.room=S.room||{c:0,ph:[],wish:[]};S.dp=S.dp||0;S.t0=S.t0||Date.now();S.bl=S.bl||{};if(!S.bl['我'])S.bl['我']=[{from:'小宇',text:'期中考加油，你一定可以！',t:S.t0-2*864e5},{from:'阿喬',text:'謝謝你上次陪我讀書，永遠的好朋友',t:S.t0-9*864e5}];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const updCoin=()=>{$('#coin').textContent='星星代幣 ★ '+S.coins+'｜購買可爾必思、新增好友、第一次拍完星星拍貼、每天玩一局遊樂場，都能得到 1 個'};
+const updCoin=()=>{$('#coin').textContent='星星代幣 ★ '+S.coins+'｜購買可爾必思、新增好友、第一次拍完星星拍貼（只有第一次），都能得到 1 個'};
 function addCoin(){S.coins++;save();updCoin()}
 function showMsg(h,btn){$('#m').innerHTML='<div class="box">'+h+(btn||'')+'<button class="btn" id="cx">關閉</button></div>';$('#mo').classList.add('on');$('#cx').onclick=shut;$$('#m [data-g]').forEach(b=>b.onclick=()=>{shut();go(b.dataset.g)})}
 function buy(n){const real=new Date().getDate()===7||S.d7;addCoin();let m='<h2>已登記購買 '+n+' 瓶</h2><p>獲得 1 個星星代幣！到首頁按「進入星河地圖」點星星。</p>';
@@ -363,14 +379,14 @@ addEventListener('pointerdown',e=>{if(!e.target.closest('button,.ov,nav,.hit,.ca
 // ===== 頁面 =====
 function go(v){V=v;focusStar=null;updCoin();flow=null;$$('nav button').forEach(b=>b.classList.remove('pulse'));$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v_'+v));$$('nav button[data-v]').forEach(b=>b.classList.toggle('a',b.dataset.v===v));$('#hp').textContent=`${PH[S.ph].n}｜${PH[S.ph].t}`;
 if(v==='map')renderMap();
-if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='game'){const f=$('#gframe');if(!f.src)f.src='games.html';gameMsg()}if(v==='pool')renderPool();if(v==='me')renderMe()}
+if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='game'){const f=$('#gframe');if(!f.src)f.src='games.html';renderLB()}if(v==='me')renderCps();if(v==='pool')renderPool();if(v==='me')renderMe()}
 $$('nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));$$('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
 const shut=()=>$('#mo').classList.remove('on');
 $('#enter').onclick=enterMap;$('#ni').onclick=$('#ni2').onclick=()=>$('#io').classList.add('on');$('#ix').onclick=()=>{$('#io').classList.remove('on');window.stopCam&&stopCam()};
 function enterMap(){go('map');
 if(S.pend&&!S.pend.lit){showCons(S.pend.c,S.pend.d);return}
 if(S.pend&&S.pend.lit)S.pend=null;
-if(S.coins<1){showMsg('<h2>還沒有星星代幣</h2><p>有三種方式可以點星星：<br>1. 購買一瓶可爾必思，掃描瓶蓋<br>2. 新增好友<br>3. 第一次拍完星星拍貼<br>4. 每天玩一局遊樂場</p>','<button class="btn p" data-g="sticker">去拍星星拍貼</button><button class="btn" data-g="game">去玩遊樂場</button>');return}
+if(S.coins<1){showMsg('<h2>還沒有星星代幣</h2><p>有三種方式可以點星星：<br>1. 購買一瓶可爾必思，掃描瓶蓋<br>2. 新增好友<br>3. 第一次拍完星星拍貼（只有第一次）</p>','<button class="btn p" data-g="sticker">去拍星星拍貼</button>');return}
 S.coins--;save();updCoin();if(!autoDraw()){S.coins++;save();updCoin()}}
 // --- 1 星河地圖 ---
 function renderMap(){const nl=Object.keys(S.lit).length,ok=NM.map((_,i)=>i).filter(i=>vis(i,mo));
@@ -608,12 +624,35 @@ showMsg(got?'<h2>已收藏拍貼！</h2><p><b>獲得 1 個星星代幣 ★</b></
 thumbs();draw();tray()})();
 
 
-// ===== 遊樂場：小遊戲回報分數，每天第一局送 1 個星星代幣 =====
-function gameMsg(){$('#gmsg').textContent=S.gameDay===tdk()?'今天的遊戲代幣已經領過了，明天再來！':'今天還沒領遊戲代幣：玩完任一局就能得到 1 個 ★'}
+// ===== 遊樂場：每週全台排行榜，前三名得「兩瓶 77 折」優惠券 =====
+// 展示版：其他玩家是模擬資料；正式上線需要後台收集全台成績、每週日 23:59 結算並發券。
+let GLIST=[],GSEL=null;S.gw=S.gw||{};S.gcp=S.gcp||[];S.gset=S.gset||{};
+const wkKey=()=>{const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')};
+const wkLeft=()=>{const d=new Date(),day=d.getDay()||7,e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+8-day),ms=e-d;return`${Math.floor(ms/864e5)} 天 ${Math.floor(ms%864e5/36e5)} 小時`};
+const SCH=['台北','新竹','台中','台南','高雄','花蓮','宜蘭','桃園','嘉義','屏東','基隆','彰化'],FNM=['小宇','阿喬','Mina','子晴','Ken','小葵','阿哲','Yuri','Leo','小米','柏宇','Yuki','可可','阿凱','Mia','小安','睿睿','Joe','芊芊','大頭'];
+function board(gid){const w=wkKey(),me=(S.gw[w]||{})[gid],info=GLIST.find(x=>x.id===gid)||{},low=me?me.low:!!info.low,unit=me?me.unit:(info.unit||''),r=rn(hs(w+gid)),a=me?me.a:(low?30:200);
+ const rows=FNM.map((n,i)=>({n:`${n}・${SCH[(i*7)%SCH.length]}`,s:low?Math.round(a*(.7+r()*.95)*10)/10:Math.round(a*(.5+r()*.85))}));
+ if(me)rows.push({n:(S.nick||'你')+'（你）',s:me.score,me:1});rows.sort((x,y)=>low?x.s-y.s:y.s-x.s);return{rows,me,unit,rank:me?rows.findIndex(x=>x.me)+1:0}}
+function renderLB(){const el=$('#lb');if(!el)return;if(!GLIST.length){el.innerHTML='<p class="note">排行榜載入中……</p>';return}
+ const w=wkKey(),played=Object.keys(S.gw[w]||{});if(!GSEL)GSEL=played[0]||GLIST[0].id;const b=board(GSEL),g=GLIST.find(x=>x.id===GSEL)||{};
+ const top=b.rows.slice(0,10),mine=b.me&&b.rank>10?`<li class="me"><b>${b.rank}</b><span>${esc(b.rows[b.rank-1].n)}</span><em>${b.me.score}${b.unit}</em></li>`:'';
+ el.innerHTML=`<div class="lbh"><b>本週全台排行榜</b><span>距離本週結算 ${wkLeft()}</span></div>
+ <div class="lbg">${GLIST.map(x=>`<button class="chip${x.id===GSEL?' f':''}" data-lb="${x.id}">${esc(x.name)}${(S.gw[w]||{})[x.id]?' ✓':''}</button>`).join('')}</div>
+ <ol class="lbl">${top.map((r,i)=>`<li class="${r.me?'me':''}${i<3?' top':''}"><b>${i+1}</b><span>${esc(r.n)}</span><em>${r.s}${b.unit}</em>${i<3?'<i>77折</i>':''}</li>`).join('')}${mine}</ol>
+ <p class="lbs">${b.me?(b.rank<=3?`你在「${esc(g.name||'')}」目前<b>全台第 ${b.rank} 名</b>！維持到週日 23:59 結算，就能獲得兩瓶 77 折優惠券。`:`你在「${esc(g.name||'')}」目前全台第 ${b.rank} 名，再衝 ${b.rank-3} 名就能拿優惠券！`):`還沒有「${esc(g.name||'')}」本週的成績，玩一局就會上榜。`}${g.low?'（這個遊戲時間越短越好）':''}</p>
+ <div class="af"><input id="nk" maxlength="8" placeholder="排行榜暱稱" value="${esc(S.nick||'')}" aria-label="排行榜暱稱"><button class="btn" id="nks">儲存暱稱</button><button class="btn" id="lbset">展示用：立即結算本週</button></div>`;
+ $('#nks').onclick=()=>{S.nick=$('#nk').value.trim();save();renderLB()};$('#lbset').onclick=settleWeek}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){GSEL=b.dataset.lb;renderLB()}});
+function settleWeek(){const w=wkKey(),got=[];Object.keys(S.gw[w]||{}).forEach(gid=>{const k=w+gid;if(S.gset[k])return;const b=board(gid);if(b.rank>=1&&b.rank<=3){S.gset[k]=1;const c={code:'CP77-'+Math.random().toString(36).slice(2,8).toUpperCase(),game:(GLIST.find(x=>x.id===gid)||{}).name||gid,rank:b.rank,w};S.gcp.push(c);got.push(c)}});save();
+ showMsg(got.length?`<h2>恭喜進入全台前三名！</h2>${got.map(c=>`<p>「${esc(c.game)}」第 ${c.rank} 名<br>可爾必思兩瓶 77 折：<b>${c.code}</b></p>`).join('')}<p class="note">優惠券已存到「我的頁面」。</p>`:'<h2>本週結算</h2><p>這週還沒有進入任何遊戲的全台前三名，下週再挑戰！</p>','<button class="btn p" data-g="me">到我的頁面看優惠券</button>')}
+function renderCps(){const el=$('#cps');if(!el)return;const a=(S.gcp||[]).map(c=>`<li><b>兩瓶 77 折</b>｜遊樂場「${esc(c.game)}」${c.w} 全台第 ${c.rank} 名<br><code>${c.code}</code></li>`);if(S.cp)a.push(`<li><b>兩瓶 77 折</b>｜可爾必思日購買<br><code>${S.cp}</code></li>`);
+ el.innerHTML=a.length?`<h3>我的優惠券</h3><ul class="cpl">${a.join('')}</ul>`:''}
 addEventListener('message',e=>{const d=e.data||{};const f=$('#gframe');if(!f||e.source!==f.contentWindow)return;
  if(d.type==='calpis-game-height'&&d.h>300)f.style.height=Math.ceil(d.h)+'px';
  if(d.type==='calpis-game-focus'){const sec=$('#v_game'),top=f.getBoundingClientRect().top-sec.getBoundingClientRect().top+sec.scrollTop;sec.scrollTo({top:top+(Number(d.y)||0)-12,behavior:'smooth'})}
- if(d.type==='calpis-game'&&d.score>0&&S.gameDay!==tdk()){S.gameDay=tdk();addCoin();save();gameMsg();
-  showMsg(`<h2>獲得 1 個星星代幣 ★</h2><p>你在「${esc(String(d.name||'小遊戲'))}」拿到 ${Number(d.score)||0} 分！</p><p>到首頁按「點星星」，用代幣點亮一顆星星。</p>`,'<button class="btn p" data-g="home">前往首頁點星星</button>')}});
+ if(d.type==='calpis-game-list'&&Array.isArray(d.games)){GLIST=d.games.map(x=>({id:String(x.id),name:String(x.name),unit:String(x.unit||''),low:!!x.low}));renderLB()}
+ if(d.type==='calpis-game'&&Number(d.score)>0){const w=wkKey(),gid=String(d.game),sc=Number(d.score),low=!!d.low,o=(S.gw[w]=S.gw[w]||{})[gid];
+  if(!o||(low?sc<o.score:sc>o.score))S.gw[w][gid]={score:sc,low,unit:String(d.unit||''),a:o?o.a:sc};save();GSEL=gid;renderLB();
+  const b=board(gid);$('#gmsg').textContent=`已記錄「${d.name||''}」本週成績，目前全台第 ${b.rank} 名${b.rank<=3?'，前三名可拿兩瓶 77 折！':''}`}});
 go('home');$('#io').classList.add('on');
 </script></body></html>
