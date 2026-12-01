@@ -497,19 +497,20 @@ const strip=Array.from({length:4},(_,i)=>[70,152+i*357,460,303]),grid=[[112,365,
 const BASE=[{n:'白底 4 格',w:600,h:1650,bg:'#fff',dot:SK,fr:SK,ink:NV,g:250,r:30,s:strip},{n:'深藍 4 格',w:600,h:1650,bg:NV,dot:LT,fr:'#fff',ink:'#fff',g:250,r:30,s:strip},{n:'白底 田字',w:1200,h:1640,bg:'#fff',dot:SK,fr:SK,ink:NV,g:265,r:32,s:grid},{n:'深藍 田字',w:1200,h:1640,bg:NV,dot:'#fff',fr:'#fff',ink:'#fff',g:265,r:32,s:grid}];
 // 每月限定框：b＝底版（0 白底4格、1 深藍4格、2 白底田字、3 深藍田字），t1／t2＝標語，ic＝圖示，acc＝點綴色
 const MF=[
-{m:1,b:3,n:'一月・新年學測',t1:'新年快樂',t2:'學測加油 GO!',ic:'firework',acc:'#FFD54A'},
-{m:2,b:0,n:'二月・元宵開學',t1:'元宵節快樂',t2:'新學期也要發光',ic:'lantern',acc:'#FF8A65'},
-{m:3,b:2,n:'三月・春日',t1:'春天出遊去',t2:'SPRING PICNIC',ic:'flower',acc:'#FF8FB1'},
-{m:4,b:2,n:'四月・兒童節',t1:'兒童節快樂',t2:"HAPPY CHILDREN'S DAY",ic:'plane',acc:'#FFD54A'},
-{m:5,b:1,n:'五月・期中考',t1:'ALL PASS',t2:'期中考加油',ic:'book',acc:'#FFD54A'},
-{m:6,b:3,n:'六月・畢業季',t1:'畢業快樂',t2:'CLASS OF 2027',ic:'cap',acc:'#FFD54A'},
-{m:7,b:2,n:'七月・可爾必思生日',t1:'7/7 生日快樂',t2:'CALPIS DAY',ic:'bottle',acc:'#57BCF8'},
-{m:8,b:0,n:'八月・夏日',t1:'夏日清爽',t2:'SUMMER VIBES',ic:'sun',acc:'#FFB74D'},
-{m:9,b:2,n:'九月・開學',t1:'新學期新的星',t2:'BACK TO SCHOOL',ic:'star',acc:'#FFD54A'},
-{m:10,b:3,n:'十月・中秋',t1:'中秋團圓',t2:'今晚一起賞月',ic:'moon',acc:'#FFD54A'},
-{m:11,b:0,n:'十一月・期中考',t1:'期中加油',t2:'考完一起去拍貼',ic:'book',acc:'#57BCF8'},
-{m:12,b:3,n:'十二月・聖誕跨年',t1:'Merry Christmas',t2:'跨年一起倒數',ic:'snow',acc:'#FF6B6B'}];
-const TP=BASE.concat(MF.map(f=>Object.assign({},BASE[f.b],{n:f.n+'限定',lim:f.m,deco:f})));
+// 每月限定框：b＝格子排法（0／1 四格長條、2／3 田字），bg 底色、dot／dot2 水玉兩種顏色、fr 照片格底色、bd 格子外框、ink 字色、ic 混在水玉裡的當月小圖案
+{m:1,b:3,n:'一月・新年',bg:'#B71C1C',dot:'#FFD54A',dot2:'#FFE9A8',fr:'#FFF6E0',bd:'#FFD54A',ink:'#FFD54A',ic:'firework'},
+{m:2,b:0,n:'二月・元宵',bg:'#FFF1E0',dot:'#FF8A65',dot2:'#FFC1A6',fr:'#FFB199',bd:'#E65A3A',ink:'#C2410C',ic:'lantern'},
+{m:3,b:2,n:'三月・春日',bg:'#FFF0F5',dot:'#FF8FB1',dot2:'#8BD3A8',fr:'#FFC9DA',bd:'#FF6F9C',ink:'#C2185B',ic:'flower'},
+{m:4,b:2,n:'四月・兒童節',bg:'#FFF6CC',dot:'#57BCF8',dot2:'#FFB74D',fr:'#9AD8FF',bd:'#1B3F94',ink:'#1B3F94',ic:'plane'},
+{m:5,b:1,n:'五月・期中考',bg:'#E3F4EC',dot:'#3FA67F',dot2:'#9FD9C0',fr:'#FFFFFF',bd:'#3FA67F',ink:'#1F6E52',ic:'book'},
+{m:6,b:3,n:'六月・畢業季',bg:'#14275E',dot:'#FFD54A',dot2:'#FFFFFF',fr:'#FFFFFF',bd:'#FFD54A',ink:'#FFD54A',ic:'cap'},
+{m:7,b:2,n:'七月・可爾必思生日',bg:'#57BCF8',dot:'#FFFFFF',dot2:'#1B3F94',fr:'#FFFFFF',bd:'#1B3F94',ink:'#1B3F94',ic:'bottle'},
+{m:8,b:0,n:'八月・夏日',bg:'#FFF4CF',dot:'#FFA726',dot2:'#29B6F6',fr:'#FFD180',bd:'#F57C00',ink:'#E65100',ic:'sun'},
+{m:9,b:2,n:'九月・開學',bg:'#E6F0FF',dot:'#1B3F94',dot2:'#57BCF8',fr:'#1B3F94',bd:'#FFD54A',ink:'#1B3F94',ic:'star'},
+{m:10,b:3,n:'十月・中秋',bg:'#0B1340',dot:'#FFD54A',dot2:'#FFF3C4',fr:'#FFF3D6',bd:'#FFD54A',ink:'#FFD54A',ic:'moon'},
+{m:11,b:0,n:'十一月・期中考',bg:'#F1EAFB',dot:'#7C6FD6',dot2:'#C3B8F2',fr:'#C9BEF5',bd:'#5B4FC0',ink:'#4A3FA8',ic:'leaf'},
+{m:12,b:3,n:'十二月・聖誕跨年',bg:'#0F4C35',dot:'#FFFFFF',dot2:'#FF6B6B',fr:'#FFFFFF',bd:'#FF6B6B',ink:'#FFFFFF',ic:'snow'}];
+const TP=BASE.concat(MF.map(f=>Object.assign({},BASE[f.b],{n:f.n+'限定',lim:f.m,deco:f,bg:f.bg,dot:f.dot,dot2:f.dot2,fr:f.fr,bd:f.bd,ink:f.ink,ic:f.ic})));
 const curM=()=>S.fm||new Date().getMonth()+1,isOpen=t=>!t.lim||t.lim===curM();
 let ti=0,sel=0,bph=[],SSEL=null;const STK=[];const bc=$('#bc'),tl=$('#tpl'),msg=s=>$('#bmsg').textContent=s||'';
 
@@ -534,20 +535,16 @@ else if(k==='cat'){x.arc(0,8,38,0,7);x.fill();x.beginPath();x.moveTo(-34,-6);x.l
 x.restore()}
 function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 // ---- 限定框裝飾：上方標語＋兩側圖示＋格子角落閃光 ----
-function deco(x,t){const d=t.deco;if(!d)return;const top=t.s[0][1],dark=t.bg!=='#fff',bw=t.w*(t.w>800?.56:.62),bh=Math.min(top*.66,128),cy=top*.5,cx=t.w/2;
-x.save();x.shadowColor='rgba(0,30,80,.25)';x.shadowBlur=14;x.shadowOffsetY=5;rrect(x,cx-bw/2,cy-bh/2,bw,bh,bh/2);x.fillStyle=dark?'#fff':NV;x.fill();x.restore();
-x.strokeStyle=d.acc;x.lineWidth=5;rrect(x,cx-bw/2+7,cy-bh/2+7,bw-14,bh-14,bh/2-7);x.stroke();
-x.textAlign='center';x.textBaseline='middle';x.fillStyle=dark?NV:'#fff';let fs=bh*.4;x.font=`900 ${fs}px "Noto Sans TC",sans-serif`;while(x.measureText(d.t1).width>bw*.8&&fs>12){fs-=2;x.font=`900 ${fs}px "Noto Sans TC",sans-serif`}x.fillText(d.t1,cx,cy-bh*.1);
-x.font=`700 ${bh*.16}px "Noto Sans TC",sans-serif`;x.fillStyle=d.acc;x.fillText(d.t2,cx,cy+bh*.28);
-const is=Math.min(bh*.95,top*.8),off=bw/2+is*.62;icon(x,d.ic,cx-off,cy,is,d.acc,dark?'#fff':NV);icon(x,d.ic,cx+off,cy,is*.8,dark?'#fff':SK,d.acc);
-const sp=(X,Y,s)=>{x.fillStyle=d.acc;x.beginPath();x.moveTo(X,Y-s);x.quadraticCurveTo(X,Y,X+s,Y);x.quadraticCurveTo(X,Y,X,Y+s);x.quadraticCurveTo(X,Y,X-s,Y);x.quadraticCurveTo(X,Y,X,Y-s);x.fill()};
-const a=t.s[0],z=t.s[t.s.length-1];sp(a[0],a[1],t.w*.035);sp(z[0]+z[2],z[1]+z[3],t.w*.04)}
+// 限定框：上方不放文字，只在格子四角加當月小圖案、logo 下方小字標示月份
+function deco(x,t){const d=t.deco;if(!d)return;const is=t.w*(t.w>800?.06:.085);
+t.s.forEach(([a,b,w,h],i)=>{if(i===0)icon(x,d.ic,a+is*.15,b+is*.15,is,t.dot,t.dot2);if(i===t.s.length-1)icon(x,d.ic,a+w-is*.15,b+h-is*.15,is,t.dot,t.dot2)});
+}
 function render(t,p,cv,hl,np,showSel){const x=cv.getContext('2d');cv.width=t.w;cv.height=t.h;x.fillStyle=t.bg;x.fillRect(0,0,t.w,t.h);x.fillStyle=t.dot;
-for(let r=0,y=t.g/2;y<t.h+t.g;r++,y+=t.g*.866)for(let X=r%2?t.g/2:0;X<t.w+t.g;X+=t.g){x.beginPath();x.arc(X,y,t.r,0,7);x.fill()}
-t.s.forEach(([a,b,w,h],i)=>{x.fillStyle=t.fr;x.fillRect(a,b,w,h);const q=p[i];if(q){const k=Math.max(w/q.width,h/q.height),sw=w/k,sh2=h/k;x.drawImage(q,(q.width-sw)/2,(q.height-sh2)/2,sw,sh2,a,b,w,h)}
+let k=0;for(let r=0,y=t.g/2;y<t.h+t.g;r++,y+=t.g*.866)for(let X=r%2?t.g/2:0;X<t.w+t.g;X+=t.g,k++){if(t.ic&&k%3===1){icon(x,t.ic,X,y,t.r*2.8,t.dot2,t.dot)}else{x.fillStyle=t.dot2&&r%2?t.dot2:t.dot;x.beginPath();x.arc(X,y,t.r,0,7);x.fill()}}
+t.s.forEach(([a,b,w,h],i)=>{if(t.bd){x.fillStyle=t.bd;x.fillRect(a-10,b-10,w+20,h+20)}x.fillStyle=t.fr;x.fillRect(a,b,w,h);const q=p[i];if(q){const k=Math.max(w/q.width,h/q.height),sw=w/k,sh2=h/k;x.drawImage(q,(q.width-sw)/2,(q.height-sh2)/2,sw,sh2,a,b,w,h)}
 if(hl===i){x.strokeStyle='#FFD54A';x.lineWidth=12;x.setLineDash([24,16]);x.strokeRect(a-6,b-6,w+12,h+12);x.setLineDash([]);x.fillStyle='#FFD54A';x.beginPath();x.arc(a+36,b+36,28,0,7);x.fill();x.fillStyle='#003060';x.font='900 32px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,a+36,b+37)}});
 deco(x,t);
-x.font='900 '+(t.w>800?72:60)+'px "Noto Sans TC",sans-serif';x.textAlign='center';x.textBaseline='middle';const ly=t.h-75,tw=x.measureText('可爾必思').width+60;x.fillStyle=t.bg;x.fillRect(t.w/2-tw/2,ly-50,tw,100);x.fillStyle=t.ink;x.fillText('可爾必思',t.w/2,ly);
+x.font='900 '+(t.w>800?72:60)+'px "Noto Sans TC",sans-serif';x.textAlign='center';x.textBaseline='middle';const ly=t.h-75,tw=x.measureText('可爾必思').width+60;x.fillStyle=t.bg;x.fillRect(t.w/2-tw/2,ly-50,tw,100);x.fillStyle=t.ink;x.fillText('可爾必思',t.w/2,ly);if(t.deco){x.font=`700 ${t.w>800?26:22}px "Noto Sans TC",sans-serif`;x.globalAlpha=.85;x.fillText(`${t.deco.m} 月限定`,t.w/2,t.h-14);x.globalAlpha=1}
 if(np)return;STK.forEach((s,i)=>{const w=s.fw*t.w,h=w*s.c.height/s.c.width;x.save();x.translate(s.fx*t.w,s.fy*t.h);x.rotate(s.r);x.drawImage(s.c,-w/2,-h/2,w,h);
  if(showSel&&i===SSEL){x.strokeStyle='#FFD54A';x.lineWidth=6;x.setLineDash([18,12]);x.strokeRect(-w/2-8,-h/2-8,w+16,h+16);x.setLineDash([])}x.restore()})}
 const draw=()=>render(TP[ti],bph,bc,SSEL===null?sel:-1,0,true);
