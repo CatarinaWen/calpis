@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>可爾必思 CALPIS｜青春星河</title>
+<title>點點星河｜可爾必思 CALPIS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#00BFFF;--deep:#003060;--brand:#003F98;--w:#fff;--ink:#eaf6ff;--font:"辰宇落雁體","ChenYuluoyan","Kaiti TC","STKaiti","DFKai-SB","Noto Serif TC",serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
@@ -177,6 +177,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 .lb{width:min(720px,100%);background:rgba(0,40,90,.85);border:1.5px solid var(--sky);border-radius:20px;padding:12px 14px;margin:6px 0;text-align:left}
 .lbh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}.lbh b{font-size:18px}.lbh span{font-size:13px;color:#FFE08A}
 .lbg{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.lbg .chip{flex:none;padding:5px 12px;font-size:13px}
+.lbh i{font-style:normal;font-size:12px;border-radius:99px;padding:1px 8px;margin-right:4px}.lbh .live{background:#3DDC84;color:#04361d}.lbh .demo2{background:rgba(255,255,255,.2);color:#fff}
 .lbl{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px}.lbl li{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:8px;align-items:center;background:rgba(255,255,255,.08);border-radius:10px;padding:5px 10px;font-size:14px}
 .lbl li b{font-size:16px;text-align:center}.lbl li.top b{color:#FFD54A}.lbl li em{font-style:normal;font-variant-numeric:tabular-nums}.lbl li i{font-style:normal;font-size:11px;background:#FFD54A;color:#4a3300;border-radius:99px;padding:0 7px}
 .lbl li.me{background:rgba(0,191,255,.45);border:1.5px solid #fff}.lbs{font-size:14px;margin:6px 0;max-width:none}
@@ -188,11 +189,21 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 @keyframes jfloat{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(5px,-7px) rotate(1deg)}50%{transform:translate(9px,-2px) rotate(4deg)}75%{transform:translate(4px,-9px) rotate(0deg)}}
 .jc .jar,.gb{animation:none!important}
 @media (prefers-reduced-motion:reduce){.hr svg,.jar{animation:none!important}}
+
+/* 北斗七星月份顏色 */
+.dleg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:6px 0;font-size:13px}.dleg span{display:flex;align-items:center;gap:5px}.dleg i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff}.dleg.mon{opacity:.75;font-size:12px}
+#dip select{font:inherit;font-size:13px;border-radius:8px;padding:1px 6px}
+
+/* 每週限時挑戰 */
+.wkg{width:min(720px,100%);margin:6px 0}.wkn{display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(135deg,#FFD54A,#FFB300);color:#3a2a00;border-radius:20px;padding:12px;box-shadow:0 0 28px rgba(255,213,74,.45)}
+.wkn span{font-size:13px;font-weight:700}.wkn b{font-size:28px;line-height:1.2}.wkn small{font-size:13px}
+.wks{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.wks span{flex:none;display:flex;flex-direction:column;align-items:center;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:4px 10px}
+.wks em{font-style:normal;font-size:11px;opacity:.8}.wks .now{background:#FFD54A;color:#3a2a00;border-color:#FFD54A;font-weight:700}.wks .sel:not(.now){border-color:#fff;background:rgba(0,191,255,.35)}
 </style></head>
 <body>
 <canvas id="cv"></canvas>
-<nav><b>可爾必思<small>CALPIS</small></b>
-<button data-v="home">首頁</button><button data-v="map">星河地圖</button><button data-v="pool">星星水池</button><button data-v="me">我的頁面</button><button data-v="sticker">星星拍貼</button><button data-v="game">遊樂場</button><button id="ni">活動說明</button></nav>
+<nav><b>點點星河<small>CALPIS</small></b>
+<button data-v="home">首頁</button><button data-v="map">星河地圖</button><button data-v="pool">星星水池</button><button data-v="me">我的頁面</button><button data-v="sticker">星星拍貼</button><button data-v="game">每週挑戰</button><button id="ni">活動說明</button></nav>
 <main>
 <section class="v on" id="v_home">
 <div class="hl"><div id="hp" class="note"></div><h1>一起點亮<br>屬於我們的星河</h1>
@@ -207,7 +218,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <section class="v" id="v_pool"><h2>星星水池</h2><p>每天一張水籤：親手把籤紙拖進水池，泡在水裡，籤詩才會浮現。水面漂浮著大家收藏的星星瓶，每個星星瓶下方是主人的名字；好友越多，星星瓶越亮。點一下星星瓶，走進他的星星小房間，看照片牆、星星牆，還能留一瓶星星祝福給他。</p><div id="pf"></div><div class="pool" id="pl"></div></section>
 <section class="v" id="v_me"><h2>我的頁面</h2><div id="pub"></div><div id="cps"></div><button class="btn p" id="myroom">進入我的星星小房間</button>
 <h3 id="m1"></h3><div class="grid" id="mg"></div><h3>朋友的點亮</h3><div class="af"><input id="fn" maxlength="6" inputmode="numeric" placeholder="輸入朋友 PIN 碼" aria-label="朋友 PIN 碼"><button class="btn p" id="fa">新增好友</button></div><div class="af"><span id="mypin"></span><button class="btn" id="sp">轉傳我的 PIN 碼</button></div><div class="note" id="fm"></div><div id="fr"></div><h3>我的拍貼</h3><div class="stk" id="stk"></div><h3 id="jh">可爾必思星星瓶</h3><div id="jr"></div></section>
-<section class="v" id="v_game"><h2>可爾必思遊樂場</h2><p>十三個小遊戲：大隊接力、撕包裝、彈瓶蓋、乾杯、調飲、擺攤、合成大水玉……每週全台排行榜前三名，可以獲得可爾必思<b>兩瓶 77 折</b>優惠券！</p><div class="lb" id="lb"></div><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="可爾必思遊樂場" loading="lazy" allow="autoplay"></iframe></section>
+<section class="v" id="v_game"><h2>每週限時挑戰</h2><p>每週只開放一個遊戲，週一 00:00 換新挑戰。本週全台排行榜前三名，可以獲得可爾必思<b>兩瓶 77 折</b>優惠券！</p><div class="wkg" id="wkg"></div><div class="lb" id="lb"></div><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="點點星河 每週限時挑戰" loading="lazy" allow="autoplay"></iframe><div class="demo" id="gdemo"></div></section>
 <section class="v" id="v_sticker"><h2>星星拍貼</h2><p>選一款模板，拍照或上傳照片，拍滿四格就能收藏！點一下畫面上的格子，可以選擇要拍或要換的那一格。每個月都有不同的限定框。</p>
 <div class="note" style="opacity:1">點選下面的預覽，切換拍貼外框｜<b id="mnow"></b></div><div class="tpl" id="tpl"></div><canvas id="bc"></canvas>
 <div class="bar"><label class="btn p">拍照<input type="file" id="bcap" accept="image/*" capture="user" hidden></label><label class="btn">上傳照片<input type="file" id="bup" accept="image/*" multiple hidden></label></div>
@@ -348,7 +359,7 @@ const updCoin=()=>{$('#coin').textContent='星星代幣 ★ '+S.coins+'｜購買
 function addCoin(){S.coins++;save();updCoin()}
 function showMsg(h,btn){$('#m').innerHTML='<div class="box">'+h+(btn||'')+'<button class="btn" id="cx">關閉</button></div>';$('#mo').classList.add('on');$('#cx').onclick=shut;$$('#m [data-g]').forEach(b=>b.onclick=()=>{shut();go(b.dataset.g)})}
 function buy(n){const real=new Date().getDate()===7||S.d7;addCoin();let m='<h2>已登記購買 '+n+' 瓶</h2><p>獲得 1 個星星代幣！到首頁按「進入星河地圖」點星星。</p>';
-if(real){if(S.dp<7){S.dp++;m+='<p>今天是 7 號，北斗七星點亮第 '+S.dp+' 顆！</p>'}if(n>=2){S.cp='QQ77-'+Math.random().toString(36).slice(2,6).toUpperCase();m+='<p>兩瓶享七七折，優惠碼：<b>'+S.cp+'</b></p>'}}else m+='<p class="note">每月 7 日購買，才能點亮北斗七星、享兩瓶七七折。</p>';
+if(real){if(S.dp<7){S.dp++;(S.dpm=S.dpm||[])[S.dp-1]=dipMonth();m+='<p>今天是 7 號，北斗七星點亮第 '+S.dp+' 顆！</p>'}if(n>=2){S.cp='QQ77-'+Math.random().toString(36).slice(2,6).toUpperCase();m+='<p>兩瓶享七七折，優惠碼：<b>'+S.cp+'</b></p>'}}else m+='<p class="note">每月 7 日購買，才能點亮北斗七星、享兩瓶七七折。</p>';
 save();showMsg(m,'<button class="btn p" data-g="home">前往首頁點星星</button>');if(mo===13&&V==='map')renderDip()}
 if(!S.pin){S.pin=String(100000+Math.floor(Math.random()*900000));save()}
 const lit=(c,d)=>!!S.lit[c+'-'+d];const ACT=()=>PH[S.ph].mo;let mo=ACT(),focusStar=null;
@@ -379,7 +390,7 @@ addEventListener('pointerdown',e=>{if(!e.target.closest('button,.ov,nav,.hit,.ca
 // ===== 頁面 =====
 function go(v){V=v;focusStar=null;updCoin();flow=null;$$('nav button').forEach(b=>b.classList.remove('pulse'));$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v_'+v));$$('nav button[data-v]').forEach(b=>b.classList.toggle('a',b.dataset.v===v));$('#hp').textContent=`${PH[S.ph].n}｜${PH[S.ph].t}`;
 if(v==='map')renderMap();
-if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='game'){const f=$('#gframe');if(!f.src)f.src='games.html';renderLB()}if(v==='me')renderCps();if(v==='pool')renderPool();if(v==='me')renderMe()}
+if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='game'){loadWeekGame();renderLB()}if(v==='me')renderCps();if(v==='pool')renderPool();if(v==='me')renderMe()}
 $$('nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));$$('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
 const shut=()=>$('#mo').classList.remove('on');
 $('#enter').onclick=enterMap;$('#ni').onclick=$('#ni2').onclick=()=>$('#io').classList.add('on');$('#ix').onclick=()=>{$('#io').classList.remove('on');window.stopCam&&stopCam()};
@@ -468,9 +479,20 @@ let PL=[];
 $('#pl').addEventListener('pointerdown',e=>{if(!e.target.closest('.jar'))ringAt(e.clientX,e.clientY)});
 function drawPool(){PL=MOCK.map((m,i)=>({...m,fr:2+(i*3)%7})).concat([{who:'我',me:1,fr:FRL().length}]);$('#pl').innerHTML=PL.map((j,i)=>`<button class="jar${j.me?' me':''}" data-i="${i}" aria-label="${j.who}的星星瓶" style="left:${(i*37+6)%84}%;top:${(i*53+8)%58}%;animation-duration:${5+i%4*1.5}s;animation-delay:${-i*.9}s;--g:${Math.min(1,j.fr/10)}">${JB}<span class="jn">${j.who}</span></button>`).join('');renderDip()}
 const DIP=[[210,22],[172,38],[135,46],[100,56],[100,90],[42,86],[38,52]],DE=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];
-function renderDip(){const k=Math.min(7,S.dp);
-$('#dip').innerHTML=`<h3>北斗七星</h3><p>每月 7 日只要購買可爾必思，就能點亮一顆北斗七星；一次買兩瓶，還享七七折優惠！已點亮 ${k}/7 顆${k<7?'':'，北斗七星全部點亮！'}</p><svg viewBox="0 0 250 110" style="width:min(340px,92%)">${GLD}${DE.map(([a,b])=>`<line x1="${DIP[a][0]}" y1="${DIP[a][1]}" x2="${DIP[b][0]}" y2="${DIP[b][1]}" stroke="#fff" stroke-opacity="${a<k&&b<k?.95:.3}" stroke-width="${a<k&&b<k?2:1}" ${a<k&&b<k?'':'stroke-dasharray="3 3"'}/>`).join('')}${DIP.map((p,i)=>dg(p[0],p[1],8,i<k,i)).join('')}</svg><div><button class="btn p" data-buy="1">掃描瓶蓋</button></div><label class="note"><input type="checkbox" id="d7" ${S.d7?'checked':''}> 示範：假裝今天是 7 號</label><div class="note">${S.cp?'你的七七折優惠碼：'+S.cp:''}</div>`}
-$('#dip').onclick=e=>{const b=e.target.closest('[data-buy]');if(b)buy(+b.dataset.buy)};$('#dip').onchange=e=>{if(e.target.id==='d7'){S.d7=e.target.checked;save()}};
+// 北斗七星：每顆星記住是幾月點亮的，不同月份顏色不同
+const DCOL=['','#FF5252','#FF8A3D','#FF8FB1','#FFE066','#4CD7A0','#C77DFF','#57BCF8','#00D1C1','#4C7DFF','#FFF3B0','#D4A373','#E8F7FF'];
+const MNAME=['','一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+const dipMonth=()=>S.fm||new Date().getMonth()+1;
+function dgc(x,y,r,col,k){return`<g transform="translate(${x},${y})"><circle r="${r*2.8}" fill="url(#dc${col.slice(1)})"/><circle r="${r}" fill="${col}" stroke="#fff" stroke-width="${r/6}"/>${IN.slice(0,3+k%4).map(q=>`<circle cx="${q[0]*r}" cy="${q[1]*r}" r="${q[2]*r}" fill="#fff"/>`).join('')}</g>`}
+function renderDip(){const k=Math.min(7,S.dp);S.dpm=S.dpm||[];for(let i=0;i<k;i++)if(!S.dpm[i])S.dpm[i]=dipMonth();
+const cols=[...new Set(S.dpm.slice(0,k))],defs=`<defs>${DCOL.slice(1).map(c=>`<radialGradient id="dc${c.slice(1)}"><stop offset="0" stop-color="${c}" stop-opacity=".85"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+const lc=(a,b)=>a<k&&b<k?DCOL[S.dpm[Math.max(a,b)]]:'#fff';
+$('#dip').innerHTML=`<h3>北斗七星</h3><p>每月 7 日只要購買可爾必思，就能點亮一顆北斗七星；<b>不同月份點亮的星星，顏色都不一樣</b>。一次買兩瓶，還享七七折優惠！已點亮 ${k}/7 顆${k<7?'':'，北斗七星全部點亮！'}</p><svg viewBox="0 0 250 110" style="width:min(340px,92%)">${GLD}${defs}${DE.map(([a,b])=>`<line x1="${DIP[a][0]}" y1="${DIP[a][1]}" x2="${DIP[b][0]}" y2="${DIP[b][1]}" stroke="${lc(a,b)}" stroke-opacity="${a<k&&b<k?.95:.3}" stroke-width="${a<k&&b<k?2.2:1}" ${a<k&&b<k?'':'stroke-dasharray="3 3"'}/>`).join('')}${DIP.map((p,i)=>i<k?dgc(p[0],p[1],8,DCOL[S.dpm[i]],i):dg(p[0],p[1],8,false,i)).join('')}</svg>
+<div class="dleg">${S.dpm.slice(0,k).map((m,i)=>`<span><i style="background:${DCOL[m]}"></i>第 ${i+1} 顆・${MNAME[m]}</span>`).join('')||'<span class="note">還沒有點亮的星星</span>'}</div>
+<div class="dleg mon">${DCOL.slice(1).map((c,i)=>`<span title="${MNAME[i+1]}"><i style="background:${c}"></i>${i+1}月</span>`).join('')}</div>
+<div><button class="btn p" data-buy="1">掃描瓶蓋</button></div><label class="note"><input type="checkbox" id="d7" ${S.d7?'checked':''}> 示範：假裝今天是 7 號</label>
+<label class="note">示範：點亮月份 <select id="dmo">${MNAME.slice(1).map((n,i)=>`<option value="${i+1}"${dipMonth()===i+1?' selected':''}>${n}</option>`).join('')}</select></label><div class="note">${S.cp?'你的七七折優惠碼：'+S.cp:''}</div>`}
+$('#dip').onclick=e=>{const b=e.target.closest('[data-buy]');if(b)buy(+b.dataset.buy)};$('#dip').onchange=e=>{if(e.target.id==='d7'){S.d7=e.target.checked;save()}if(e.target.id==='dmo'){S.fm=+e.target.value;save();renderDip()}};
 const RC=['#1d5fd1','#57BCF8','#7c6fd6','#e48fb5','#f2b45a','#4fb89a'],DAY=864e5,PHC={};let ROOM=null,BSEL=null;
 function mkPh(sd){if(PHC[sd])return PHC[sd];const c=document.createElement('canvas');c.width=120;c.height=300;const x=c.getContext('2d'),r=rn(hs(sd)*7),dk=r()<.5;x.fillStyle=dk?'#1B3F94':'#fff';x.fillRect(0,0,120,300);x.fillStyle=dk?'#e9edf6':'#57BCF8';for(let i=0;i<24;i++){x.beginPath();x.arc(r()*120,r()*300,3+r()*4,0,7);x.fill()}x.fillStyle=dk?'#fff':'#57BCF8';for(let i=0;i<3;i++)x.fillRect(14,14+i*92,92,80);return PHC[sd]=c.toDataURL()}
 function rankOf(j){const L=MOCK.map(m=>({w:m.who,n:5+hs(m.who)%35})).concat([{w:'我',n:Object.keys(S.lit).length}]).sort((a,b)=>b.n-a.n),w=j.me?'我':j.who,i=L.findIndex(x=>x.w===w);return{n:L[i].n,r:i+1,t:L.length}}
@@ -507,7 +529,7 @@ $('#fr').onclick=e=>{const k=e.target.closest('.th');if(k){const f=FRS[+k.datase
 $('#jr').onclick=e=>{const k=e.target.closest('.jc');k&&jarModal(S.jars[+k.dataset.j],'我')};
 $('#jr').onkeydown=e=>{if(e.key==='Enter'){const k=e.target.closest('.jc');k&&jarModal(S.jars[+k.dataset.j],'我')}};
 const addFr=()=>{const v=$('#fn').value.trim(),m=$('#fm');if(!/^\d{6}$/.test(v)){m.textContent='請輸入朋友的 6 位數 PIN 碼';return}if(v===S.pin){m.textContent='這是你自己的 PIN 碼喔';return}if((S.fr||[]).includes(v)){m.textContent='這位朋友已經在名單裡了';return}S.fr=(S.fr||[]).concat(v);addCoin();$('#fn').value='';renderMe();$('#fm').textContent=`已新增朋友「朋友 ${v.slice(-3)}」，獲得 1 個星星代幣！到首頁按「進入星河地圖」點星星`};
-const sharePin=async()=>{const txt=`來可爾必思「青春星河」當我的朋友吧！我的 PIN 碼：${S.pin}`,m=$('#fm');try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt);m.textContent='已複製邀請訊息，可貼給朋友'}catch(e){m.textContent='請手動轉傳：'+txt}};
+const sharePin=async()=>{const txt=`來可爾必思「點點星河」當我的朋友吧！我的 PIN 碼：${S.pin}`,m=$('#fm');try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt);m.textContent='已複製邀請訊息，可貼給朋友'}catch(e){m.textContent='請手動轉傳：'+txt}};
 $('#sp').onclick=sharePin;$('#fa').onclick=addFr;$('#fn').onkeydown=e=>{if(e.key==='Enter')addFr()};
 // AI 貼紙 API：部署在 Netlify 時由 netlify/functions/sticker.mjs 提供（需在 Netlify 設定 OPENAI_API_KEY）
 const STICKER_API='/.netlify/functions/sticker';
@@ -625,34 +647,59 @@ thumbs();draw();tray()})();
 
 
 // ===== 遊樂場：每週全台排行榜，前三名得「兩瓶 77 折」優惠券 =====
-// 展示版：其他玩家是模擬資料；正式上線需要後台收集全台成績、每週日 23:59 結算並發券。
-let GLIST=[],GSEL=null;S.gw=S.gw||{};S.gcp=S.gcp||[];S.gset=S.gset||{};
-const wkKey=()=>{const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')};
-const wkLeft=()=>{const d=new Date(),day=d.getDay()||7,e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+8-day),ms=e-d;return`${Math.floor(ms/864e5)} 天 ${Math.floor(ms%864e5/36e5)} 小時`};
+// 部署到 Netlify 時連到真的後台 netlify/functions/leaderboard.mjs；後台連不上（例如直接開檔案）時，改用展示資料。
+const LB_API='/.netlify/functions/leaderboard';
+// 每週輪替的遊戲（順序要和 netlify/functions/leaderboard.mjs 一樣）；從 2026/11/30（週一，台灣時間）開始輪
+const ROT=[['relay','大隊接力'],['stand','可爾必思攤位'],['catch','水玉接接樂'],['merge','合成大水玉'],['beat','水玉節奏'],['share','一瓶分五杯']];
+const ROT0=Date.UTC(2026,10,29,16),WK=7*864e5;
+const wkIdx=(t=Date.now())=>Math.floor((t-ROT0)/WK);
+const gameOf=i=>ROT[((i%ROT.length)+ROT.length)%ROT.length];
+const md=t=>{const d=new Date(t+8*36e5);return`${d.getUTCMonth()+1}/${d.getUTCDate()}`};
+let PREV=0; // 展示用：預覽之後的週（0＝本週）
+function loadWeekGame(){const i=wkIdx(),[id,nm]=gameOf(i+PREV),f=$('#gframe'),src='games.html?only='+id;if(!f.src.endsWith(src))f.src=src;
+ $('#wkg').innerHTML=`<div class="wkn"><span>${PREV?`第 ${PREV} 週後的挑戰（練習模式，不列入排名）`:'本週限時挑戰'}</span><b>${nm}</b><small>${md(ROT0+(i+PREV)*WK)} – ${md(ROT0+(i+PREV)*WK+6*864e5)}</small></div>
+ <div class="wks">${Array.from({length:6},(_,k)=>{const[g2,n2]=gameOf(i+k);return`<span class="${k===0?'now':''}${k===PREV?' sel':''}"><em>${k?md(ROT0+(i+k)*WK):'本週'}</em>${n2}</span>`}).join('')}</div>`;
+ $('#gdemo').innerHTML=`展示用：預覽之後幾週的遊戲 <select id="gpv">${Array.from({length:6},(_,k)=>`<option value="${k}"${k===PREV?' selected':''}>${k?`${k} 週後・${gameOf(i+k)[1]}`:`本週・${gameOf(i)[1]}`}</option>`).join('')}</select>`;
+ $('#gpv').onchange=e=>{PREV=+e.target.value;loadWeekGame()}}
+let GLIST=[],GSEL=null,LIVE=null,LBC={};S.gw=S.gw||{};S.gcp=S.gcp||[];S.gset=S.gset||{};
+if(!S.pid){S.pid=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):Math.random().toString(36).slice(2)+Date.now().toString(36));save()}
+const wkKey=()=>{const d=new Date(Date.now()+8*36e5),t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')};
+const wkEnd=()=>{const d=new Date(Date.now()+8*36e5),day=d.getUTCDay()||7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+8-day)-8*36e5};
+const wkLeft=e=>{const ms=Math.max(0,(e||wkEnd())-Date.now());return`${Math.floor(ms/864e5)} 天 ${Math.floor(ms%864e5/36e5)} 小時`};
+async function api(opt){if(location.protocol==='file:')throw 0;const r=await fetch(LB_API+(opt.q||''),opt.body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(opt.body)}:{});const j=await r.json();if(r.status===404||r.status>=500)throw j;return j}
+// 展示資料（後台連不上時）
 const SCH=['台北','新竹','台中','台南','高雄','花蓮','宜蘭','桃園','嘉義','屏東','基隆','彰化'],FNM=['小宇','阿喬','Mina','子晴','Ken','小葵','阿哲','Yuri','Leo','小米','柏宇','Yuki','可可','阿凱','Mia','小安','睿睿','Joe','芊芊','大頭'];
-function board(gid){const w=wkKey(),me=(S.gw[w]||{})[gid],info=GLIST.find(x=>x.id===gid)||{},low=me?me.low:!!info.low,unit=me?me.unit:(info.unit||''),r=rn(hs(w+gid)),a=me?me.a:(low?30:200);
- const rows=FNM.map((n,i)=>({n:`${n}・${SCH[(i*7)%SCH.length]}`,s:low?Math.round(a*(.7+r()*.95)*10)/10:Math.round(a*(.5+r()*.85))}));
- if(me)rows.push({n:(S.nick||'你')+'（你）',s:me.score,me:1});rows.sort((x,y)=>low?x.s-y.s:y.s-x.s);return{rows,me,unit,rank:me?rows.findIndex(x=>x.me)+1:0}}
-function renderLB(){const el=$('#lb');if(!el)return;if(!GLIST.length){el.innerHTML='<p class="note">排行榜載入中……</p>';return}
- const w=wkKey(),played=Object.keys(S.gw[w]||{});if(!GSEL)GSEL=played[0]||GLIST[0].id;const b=board(GSEL),g=GLIST.find(x=>x.id===GSEL)||{};
- const top=b.rows.slice(0,10),mine=b.me&&b.rank>10?`<li class="me"><b>${b.rank}</b><span>${esc(b.rows[b.rank-1].n)}</span><em>${b.me.score}${b.unit}</em></li>`:'';
- el.innerHTML=`<div class="lbh"><b>本週全台排行榜</b><span>距離本週結算 ${wkLeft()}</span></div>
- <div class="lbg">${GLIST.map(x=>`<button class="chip${x.id===GSEL?' f':''}" data-lb="${x.id}">${esc(x.name)}${(S.gw[w]||{})[x.id]?' ✓':''}</button>`).join('')}</div>
- <ol class="lbl">${top.map((r,i)=>`<li class="${r.me?'me':''}${i<3?' top':''}"><b>${i+1}</b><span>${esc(r.n)}</span><em>${r.s}${b.unit}</em>${i<3?'<i>77折</i>':''}</li>`).join('')}${mine}</ol>
- <p class="lbs">${b.me?(b.rank<=3?`你在「${esc(g.name||'')}」目前<b>全台第 ${b.rank} 名</b>！維持到週日 23:59 結算，就能獲得兩瓶 77 折優惠券。`:`你在「${esc(g.name||'')}」目前全台第 ${b.rank} 名，再衝 ${b.rank-3} 名就能拿優惠券！`):`還沒有「${esc(g.name||'')}」本週的成績，玩一局就會上榜。`}${g.low?'（這個遊戲時間越短越好）':''}</p>
- <div class="af"><input id="nk" maxlength="8" placeholder="排行榜暱稱" value="${esc(S.nick||'')}" aria-label="排行榜暱稱"><button class="btn" id="nks">儲存暱稱</button><button class="btn" id="lbset">展示用：立即結算本週</button></div>`;
- $('#nks').onclick=()=>{S.nick=$('#nk').value.trim();save();renderLB()};$('#lbset').onclick=settleWeek}
+function demoBoard(gid){const w=wkKey(),me=(S.gw[w]||{})[gid],info=GLIST.find(x=>x.id===gid)||{},low=me?me.low:!!info.low,r=rn(hs(w+gid)),a=me?me.a:(low?30:200);
+ const rows=FNM.map((n,i)=>({nick:`${n}・${SCH[(i*7)%SCH.length]}`,score:low?Math.round(a*(.7+r()*.95)*10)/10:Math.round(a*(.5+r()*.85))}));
+ if(me)rows.push({nick:(S.nick||'你'),score:me.score,me:true});rows.sort((x,y)=>low?x.score-y.score:y.score-x.score);
+ const i=rows.findIndex(x=>x.me);return{top:rows.slice(0,10).map((x,k)=>({...x,rank:k+1})),me:i>=0?{rank:i+1,score:rows[i].score}:null,players:rows.length,low,endsAt:wkEnd()}}
+async function loadBoard(gid){try{const b=await api({q:`?game=${encodeURIComponent(gid)}&pid=${S.pid}`});LIVE=true;return b}catch(e){LIVE=false;return demoBoard(gid)}}
+async function renderLB(){const el=$('#lb');if(!el)return;if(!GLIST.length){el.innerHTML='<p class="note">排行榜載入中……</p>';return}
+ const w=wkKey();GSEL=gameOf(wkIdx())[0];const gid=GSEL,b=await loadBoard(gid);if(gid!==GSEL)return;LBC[gid]=b;
+ const g=GLIST.find(x=>x.id===gid)||{},unit=g.unit||'',meRow=b.me&&b.me.rank>10?`<li class="me"><b>${b.me.rank}</b><span>${esc(S.nick||'你')}（你）</span><em>${b.me.score}${unit}</em></li>`:'';
+ el.innerHTML=`<div class="lbh"><b>本週全台排行榜｜${esc(g.name||'')}</b><span>${LIVE?'<i class="live">● 即時</i>':'<i class="demo2">展示資料</i>'} 距離結算 ${wkLeft(b.endsAt)}</span></div>
+  ${b.top.length?`<ol class="lbl">${b.top.map(r=>`<li class="${r.me?'me':''}${r.rank<=3?' top':''}"><b>${r.rank}</b><span>${esc(r.nick)}${r.me?'（你）':''}</span><em>${r.score}${unit}</em>${r.rank<=3?'<i>77折</i>':''}</li>`).join('')}${meRow}</ol>`:'<p class="note" style="opacity:1">這週還沒有人玩「'+esc(g.name||'')+'」，搶下第一名！</p>'}
+ <p class="lbs">${b.me?(b.me.rank<=3?`你在「${esc(g.name||'')}」目前<b>全台第 ${b.me.rank} 名</b>（共 ${b.players} 人）！維持到週日 23:59 結算，下週一就能領兩瓶 77 折優惠券。`:`你在「${esc(g.name||'')}」目前全台第 ${b.me.rank} 名（共 ${b.players} 人），再衝 ${b.me.rank-3} 名就能拿優惠券！`):`還沒有「${esc(g.name||'')}」本週的成績，玩一局就會上榜。`}${b.low?'（這個遊戲時間越短越好）':''}</p>
+ <div class="af"><input id="nk" maxlength="8" placeholder="排行榜暱稱" value="${esc(S.nick||'')}" aria-label="排行榜暱稱"><button class="btn" id="nks">儲存暱稱</button>${LIVE?'':'<button class="btn" id="lbset">展示用：立即結算本週</button>'}</div>`;
+ $('#nks').onclick=()=>{S.nick=$('#nk').value.trim().slice(0,8);save();const me=(S.gw[w]||{})[gid];if(LIVE&&me)submitScore(gid,me.score,me.low).then(renderLB);else renderLB()};
+ const ls=$('#lbset');if(ls)ls.onclick=settleDemo}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){GSEL=b.dataset.lb;renderLB()}});
-function settleWeek(){const w=wkKey(),got=[];Object.keys(S.gw[w]||{}).forEach(gid=>{const k=w+gid;if(S.gset[k])return;const b=board(gid);if(b.rank>=1&&b.rank<=3){S.gset[k]=1;const c={code:'CP77-'+Math.random().toString(36).slice(2,8).toUpperCase(),game:(GLIST.find(x=>x.id===gid)||{}).name||gid,rank:b.rank,w};S.gcp.push(c);got.push(c)}});save();
+async function submitScore(gid,score,low){try{return await api({body:{pid:S.pid,game:gid,score,low,nick:S.nick||''}})}catch(e){return null}}
+// 下週一起，向後台領取上週前三名的優惠券
+async function claimCoupons(){try{const r=await api({body:{pid:S.pid,action:'claim'}});const have=new Set(S.gcp.map(c=>c.code)),nw=(r.coupons||[]).filter(c=>!have.has(c.code));
+ if(nw.length){nw.forEach(c=>S.gcp.push({code:c.code,game:(GLIST.find(x=>x.id===c.game)||{}).name||c.game,rank:c.rank,w:c.week}));save();renderCps();
+  showMsg(`<h2>恭喜！上週進入全台前三名</h2>${nw.map(c=>`<p>「${esc((GLIST.find(x=>x.id===c.game)||{}).name||c.game)}」第 ${c.rank} 名<br>可爾必思兩瓶 77 折：<b>${c.code}</b></p>`).join('')}<p class="note">優惠券已存到「我的頁面」。</p>`,'<button class="btn p" data-g="me">到我的頁面看優惠券</button>')}}catch(e){}}
+function settleDemo(){const w=wkKey(),got=[];Object.keys(S.gw[w]||{}).forEach(gid=>{const k=w+gid;if(S.gset[k])return;const b=demoBoard(gid);if(b.me&&b.me.rank<=3){S.gset[k]=1;const c={code:'CP77-'+Math.random().toString(36).slice(2,8).toUpperCase(),game:(GLIST.find(x=>x.id===gid)||{}).name||gid,rank:b.me.rank,w};S.gcp.push(c);got.push(c)}});save();
  showMsg(got.length?`<h2>恭喜進入全台前三名！</h2>${got.map(c=>`<p>「${esc(c.game)}」第 ${c.rank} 名<br>可爾必思兩瓶 77 折：<b>${c.code}</b></p>`).join('')}<p class="note">優惠券已存到「我的頁面」。</p>`:'<h2>本週結算</h2><p>這週還沒有進入任何遊戲的全台前三名，下週再挑戰！</p>','<button class="btn p" data-g="me">到我的頁面看優惠券</button>')}
 function renderCps(){const el=$('#cps');if(!el)return;const a=(S.gcp||[]).map(c=>`<li><b>兩瓶 77 折</b>｜遊樂場「${esc(c.game)}」${c.w} 全台第 ${c.rank} 名<br><code>${c.code}</code></li>`);if(S.cp)a.push(`<li><b>兩瓶 77 折</b>｜可爾必思日購買<br><code>${S.cp}</code></li>`);
  el.innerHTML=a.length?`<h3>我的優惠券</h3><ul class="cpl">${a.join('')}</ul>`:''}
 addEventListener('message',e=>{const d=e.data||{};const f=$('#gframe');if(!f||e.source!==f.contentWindow)return;
  if(d.type==='calpis-game-height'&&d.h>300)f.style.height=Math.ceil(d.h)+'px';
  if(d.type==='calpis-game-focus'){const sec=$('#v_game'),top=f.getBoundingClientRect().top-sec.getBoundingClientRect().top+sec.scrollTop;sec.scrollTo({top:top+(Number(d.y)||0)-12,behavior:'smooth'})}
- if(d.type==='calpis-game-list'&&Array.isArray(d.games)){GLIST=d.games.map(x=>({id:String(x.id),name:String(x.name),unit:String(x.unit||''),low:!!x.low}));renderLB()}
+ if(d.type==='calpis-game-list'&&Array.isArray(d.games)){if(!GLIST.length){GLIST=d.games.map(x=>({id:String(x.id),name:String(x.name),unit:String(x.unit||''),low:!!x.low}));renderLB();claimCoupons()}}
+ if(d.type==='calpis-game'&&Number(d.score)>0&&String(d.game)!==gameOf(wkIdx())[0]){$('#gmsg').textContent=`練習模式：「${d.name||''}」不是本週的挑戰，成績不列入排名`;return}
  if(d.type==='calpis-game'&&Number(d.score)>0){const w=wkKey(),gid=String(d.game),sc=Number(d.score),low=!!d.low,o=(S.gw[w]=S.gw[w]||{})[gid];
-  if(!o||(low?sc<o.score:sc>o.score))S.gw[w][gid]={score:sc,low,unit:String(d.unit||''),a:o?o.a:sc};save();GSEL=gid;renderLB();
-  const b=board(gid);$('#gmsg').textContent=`已記錄「${d.name||''}」本週成績，目前全台第 ${b.rank} 名${b.rank<=3?'，前三名可拿兩瓶 77 折！':''}`}});
+  if(!o||(low?sc<o.score:sc>o.score))S.gw[w][gid]={score:sc,low,unit:String(d.unit||''),a:o?o.a:sc};save();GSEL=gid;
+  submitScore(gid,sc,low).then(r=>{renderLB();const rk=r&&r.rank?r.rank:(demoBoard(gid).me||{}).rank;$('#gmsg').textContent=`已記錄「${d.name||''}」本週成績，目前全台第 ${rk} 名${rk<=3?'，前三名可拿兩瓶 77 折！':''}`})}});
 go('home');$('#io').classList.add('on');
 </script></body></html>
