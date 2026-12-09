@@ -3,7 +3,7 @@
 //
 // GET  /.netlify/functions/leaderboard?game=quiz&pid=xxx            → 本週前 10 名＋我的名次
 // POST /.netlify/functions/leaderboard {game,score,low,nick,pid}    → 送出成績（只保留每人本週最佳）
-// POST /.netlify/functions/leaderboard {action:"claim",pid}         → 領取上週前三名的「7 瓶 77 折」優惠券
+// POST /.netlify/functions/leaderboard {action:"claim",pid}         → 領取上週前三名的「7 瓶 7 折」優惠券
 //
 // 週次以台灣時間計算，每週一 00:00 開始、週日 23:59 結算。
 
@@ -59,7 +59,7 @@ export function rank(entries, low) {
     .sort((a, b) => (low ? a.score - b.score : b.score - a.score) || a.t - b.t);
 }
 const couponCode = (pid, week, game) =>
-  'CP77-' + createHash('sha256').update(`${pid}|${week}|${game}|${process.env.COUPON_SECRET || 'calpis'}`).digest('hex').slice(0, 8).toUpperCase();
+  'CAL7-' + createHash('sha256').update(`${pid}|${week}|${game}|${process.env.COUPON_SECRET || 'calpis'}`).digest('hex').slice(0, 8).toUpperCase();
 
 export async function handle(req, store, now = Date.now()) {
   const url = new URL(req.url);
