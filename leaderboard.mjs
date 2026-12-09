@@ -3,7 +3,7 @@
 //
 // GET  /.netlify/functions/leaderboard?game=quiz&pid=xxx            → 本週前 10 名＋我的名次
 // POST /.netlify/functions/leaderboard {game,score,low,nick,pid}    → 送出成績（只保留每人本週最佳）
-// POST /.netlify/functions/leaderboard {action:"claim",pid}         → 領取上週前三名的「兩瓶 77 折」優惠券
+// POST /.netlify/functions/leaderboard {action:"claim",pid}         → 領取上週前三名的「7 瓶 77 折」優惠券
 //
 // 週次以台灣時間計算，每週一 00:00 開始、週日 23:59 結算。
 
