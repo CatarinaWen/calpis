@@ -239,7 +239,7 @@ main .chip{color:var(--bt);border-color:var(--pnl);background:var(--bb)}main .ch
 main .hp,main .sched,main .lb,main .gate,main .fr,main .jc,main .card,main .aist,main .demo,main .steps div{background:var(--pn);border-color:var(--pnl);color:var(--ink)}
 main .card.dim{opacity:.45}main .cs,main .cs small,main .th,main .tp{color:var(--ink)}
 main .cs.dim{opacity:.5}body[data-pg="0"] #pub{color:#E08A00}body[data-pg="0"] main .card{background:rgba(0,191,255,.12);border-color:rgba(0,63,152,.35)}body[data-pg="0"] main .card.dim{opacity:.75}
-.ov .box,.ov .box *:not(.btn):not(input):not(select):not(textarea){color:#FFFFFF}
+.ov .box,.ov .box *:not(.btn):not(input):not(select):not(textarea):not(.omikuji *){color:#FFFFFF}
 main .lbl li{background:var(--bb)}main .lbl li.me{background:var(--pb);color:var(--pt);border-color:var(--pb)}main .lbh span,main .sched span{color:var(--ink)}
 main .wks span{background:var(--bb);border-color:var(--pnl);color:var(--ink)}main .wks .op{background:var(--pn)}
 main .st,main .ex{color:var(--ink)}
@@ -435,12 +435,15 @@ const bg=[...Array(110)].map(()=>{const big=Math.random()<.12;return{x:Math.rand
 const PGS=[['#FFFFFF','#00BFFF'],['#CCD9EA','#33CCFF'],['#99B2D6','#66D9FF'],['#668CC1','#99E5FF'],['#3365AD','#CCF2FF'],['#003F98','#FFFFFF']];
 const hx=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));let PGc=[hx(PGS[0][0]),hx(PGS[0][1])],PGt=PGc.map(a=>a.slice());
 const rgb=(a,al=1)=>`rgba(${a.map(Math.round).join(',')},${al})`;
+const SKY=[...Array(130)].map(()=>({x:Math.random(),y:Math.random()*.7,r:Math.random()*1.4+.3,p:Math.random()*6,c:Math.random()<.4}));let DK=0,PGD=0;
 function loop(ms){t=ms/1000;const p=PH[S.ph],b=Math.min(1,Object.keys(S.lit).length/30),y0=H*.78;
 PGc=PGc.map((c,k)=>c.map((v,q)=>v+(PGt[k][q]-v)*.08));const PB=PGc[0],PA=PGc[1];
 g.fillStyle=rgb(PB);g.fillRect(0,0,W,H);
 // 可爾必思水玉：整齊排列的圓點，越往下越大
-const gap=Math.max(70,W/9);for(let r=0,yy=gap*.5;yy<H+gap;r++,yy+=gap*.866)for(let xx=r%2?gap/2:0;xx<W+gap;xx+=gap){const k=yy/H;g.globalAlpha=.10+.10*k;g.fillStyle=rgb(PA);g.beginPath();g.arc(xx,yy,gap*(.08+.06*k),0,7);g.fill()}
-bg.forEach(s=>{g.globalAlpha=(s.big?.35+.25*Math.sin(t*.6+s.p):(.35+.65*Math.abs(Math.sin(t*.8+s.p))))*(.55+b*.3);g.fillStyle=rgb(PA);g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,7);g.fill()});g.globalAlpha=1;
+DK+=((PGD?1:0)-DK)*.08;
+const gap=Math.max(70,W/9);if(DK<.99)for(let r=0,yy=gap*.5;yy<H+gap;r++,yy+=gap*.866)for(let xx=r%2?gap/2:0;xx<W+gap;xx+=gap){const k=yy/H;g.globalAlpha=(.10+.10*k)*(1-DK);g.fillStyle=rgb(PA);g.beginPath();g.arc(xx,yy,gap*(.08+.06*k),0,7);g.fill()}
+if(DK>.01)SKY.forEach(s=>{g.globalAlpha=(.35+.65*Math.abs(Math.sin(t*.8+s.p)))*(.7+b*.3)*DK;g.fillStyle=s.c?'#00BFFF':'#fff';g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,7);g.fill()});
+if(DK<.99)bg.forEach(s=>{g.globalAlpha=(s.big?.35+.25*Math.sin(t*.6+s.p):(.35+.65*Math.abs(Math.sin(t*.8+s.p))))*(.55+b*.3)*(1-DK);g.fillStyle=rgb(PA);g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,7);g.fill()});g.globalAlpha=1;
 // 底部的水面
 const wg=g.createLinearGradient(0,y0,0,H);wg.addColorStop(0,rgb(PA,.0));wg.addColorStop(.25,rgb(PA,.22));wg.addColorStop(1,rgb(PA,.38));g.fillStyle=wg;g.beginPath();g.moveTo(0,H);for(let xx=0;xx<=W+20;xx+=20)g.lineTo(xx,y0+Math.sin(xx/60+t*p.flow)*6);g.lineTo(W,H);g.fill();
 for(let i=0;i<24;i++){const yy=y0+16+((i*37)%Math.max(10,H-y0-20)),xx=((i*83+t*p.flow*22*(1+i%3))%(W+120))-60;g.strokeStyle=rgb(PA,.18+(i%4)*.05);g.lineWidth=1.5;g.beginPath();g.moveTo(xx,yy);g.lineTo(xx+30+i%5*10,yy);g.stroke()}
@@ -455,7 +458,7 @@ const GATED=['map','pool','game','sticker'];
 function gate(v){const sec=$('#v_'+v);if(!sec)return false;let g=sec.querySelector(':scope>.gate');if(!g){g=document.createElement('div');g.className='gate';sec.prepend(g)}const ph=phase(),shut2=GATED.includes(v)&&ph!=='on';sec.classList.toggle('closed',shut2);
  if(shut2){const ms=OPEN-NOW();g.innerHTML=ph==='pre'?`<h2>點點星河 4/15 正式開放</h2><p>先把可爾必思冰起來，4/15 一起點亮星河吧！</p><p class="note">活動期間：4/15（四）00:00 – 6/30（三）23:59</p>`:`<h2>點點星河已經結束了</h2><p>活動在 6/30 23:59 結束，謝謝你陪我們一起點亮星河！</p><p class="note">拿到的優惠券和拍貼，還可以在「我的頁面」查看。</p><button class="btn p" data-g="me">到我的頁面</button>`}return shut2}
 const PGI={home:0,map:5,pool:5,me:0,sticker:0,game:0};
-function go(v){V=v;if(PGI[v]!==undefined){document.body.dataset.pg=PGI[v];PGt=[hx(PGS[PGI[v]][0]),hx(PGS[PGI[v]][1])]}focusStar=null;updCoin();flow=null;$$('nav button').forEach(b=>b.classList.remove('pulse'));$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v_'+v));$$('nav button[data-v]').forEach(b=>b.classList.toggle('a',b.dataset.v===v));$('#hp').textContent=`${PH[S.ph].n}｜${PH[S.ph].t}`;renderSched();
+function go(v){V=v;if(PGI[v]!==undefined){document.body.dataset.pg=PGI[v];PGD=PGI[v]===5;PGt=[hx(PGS[PGI[v]][0]),hx(PGS[PGI[v]][1])]}focusStar=null;updCoin();flow=null;$$('nav button').forEach(b=>b.classList.remove('pulse'));$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v_'+v));$$('nav button[data-v]').forEach(b=>b.classList.toggle('a',b.dataset.v===v));$('#hp').textContent=`${PH[S.ph].n}｜${PH[S.ph].t}`;renderSched();
 if(gate(v)){window.stopCam&&stopCam();return}
 if(v==='map')renderMap();
 if(v!=='sticker'&&window.stopCam)stopCam();if(v==='sticker'&&window.stDraw)stDraw();if(v==='game'){loadWeekGame();renderLB()}if(v==='me')renderCps();if(v==='pool')renderPool();if(v==='me')renderMe()}
