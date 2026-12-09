@@ -239,7 +239,8 @@ main .chip{color:var(--bt);border-color:var(--pnl);background:var(--bb)}main .ch
 main .hp,main .sched,main .lb,main .gate,main .fr,main .jc,main .card,main .aist,main .demo,main .steps div{background:var(--pn);border-color:var(--pnl);color:var(--ink)}
 main .card.dim{opacity:.45}main .cs,main .cs small,main .th,main .tp{color:var(--ink)}
 main .cs.dim{opacity:.5}body[data-pg="0"] #pub{color:#E08A00}body[data-pg="0"] main .card{background:rgba(0,191,255,.12);border-color:rgba(0,63,152,.35)}body[data-pg="0"] main .card.dim{opacity:.75}
-.ov .box,.ov .box *:not(.btn):not(input):not(select):not(textarea):not(.omikuji *){color:#FFFFFF}
+.ov .box,.ov .box *:not(.btn):not(input):not(select):not(textarea):not(.omikuji *):not(.gb *){color:#FFFFFF}
+.ov .box .bm,.ov .box .bm *{color:#003F98!important}
 main .lbl li{background:var(--bb)}main .lbl li.me{background:var(--pb);color:var(--pt);border-color:var(--pb)}main .lbh span,main .sched span{color:var(--ink)}
 main .wks span{background:var(--bb);border-color:var(--pnl);color:var(--ink)}main .wks .op{background:var(--pn)}
 main .st,main .ex{color:var(--ink)}
@@ -969,11 +970,9 @@ function renderSched(){const ph=phase(),el=$('#sched');if(!el)return;el.innerHTM
 const DEMO_ALWAYS=true;
 const DEMO=DEMO_ALWAYS||/[?&#]demo(=1)?([&#]|$)/.test(location.href)||!!S.simOff;
 if(DEMO){const d=$('#simd');d.hidden=false;const cur=new Date(NOW()+8*36e5).toISOString().slice(0,10);
- const P=[['2027-04-16','4/16 開幕'],['2027-04-20','4/20 四月'],['2027-05-07','5/7 可爾必思日'],['2027-05-12','5/12 五月'],['2027-06-10','6/10 六月'],['2027-07-01','7/1 結束後']];
- d.innerHTML=`<b>展示用：模擬日期</b>（現在：${S.simOff?cur.replace(/-/g,'/'):'今天'}）<div class="simb">${P.map(([v,t])=>`<button class="btn sm${S.simOff&&cur===v?' on':''}" data-sim="${v}">${t}</button>`).join('')}</div>
+ d.innerHTML=`<b>展示用：模擬日期</b>（現在：${S.simOff?cur.replace(/-/g,'/'):'今天'}）
  <div class="simb"><input type="date" id="simdt" value="${cur}" min="2027-04-01" max="2027-07-10"><button class="btn sm" id="simgo">跳到這天</button><button class="btn sm" id="simclr">回到今天</button></div>`;
  const jump=v=>{if(!v)return;S.simOff=Date.parse(v+'T12:00:00+08:00')-Date.now();save();location.reload()};
- d.onclick=e=>{const b=e.target.closest('[data-sim]');if(b)jump(b.dataset.sim)};
  $('#simgo').onclick=()=>jump($('#simdt').value);
  $('#simclr').onclick=()=>{S.simOff=0;save();location.reload()}}
 claimCoupons();
