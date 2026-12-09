@@ -720,7 +720,9 @@ addEventListener('message',e=>{const d=e.data||{};const f=$('#gframe');if(!f||e.
   submitScore(gid,sc,low).then(r=>{renderLB();const rk=r&&r.rank?r.rank:(demoBoard(gid).me||{}).rank;$('#gmsg').textContent=`已記錄「${d.name||''}」本週成績，目前全台第 ${rk} 名${rk<=3?'，前三名可拿兩瓶 77 折！':''}`})}});
 document.addEventListener('click',e=>{const b=e.target.closest('.gate [data-g]');if(b)go(b.dataset.g)});
 function renderSched(){const ph=phase(),el=$('#sched');if(!el)return;el.innerHTML=`<b>活動期間 4/15（四）– 6/30（三）</b><span>${ph==='pre'?'4/15 開放':ph==='on'?'● 活動進行中':'活動已結束'}</span>`;el.className='sched '+ph}
-if(new URLSearchParams(location.search).has('demo')){const d=$('#simd');d.hidden=false;const cur=new Date(NOW()+8*36e5).toISOString().slice(0,10);
+// 展示模式：網址任何位置有 demo=1 都可以（包含放在 # 後面），開啟後這個分頁會記住
+const DEMO=(()=>{let on=/[?&#]demo(=1)?([&#]|$)/.test(location.href);try{if(on)sessionStorage.setItem('calpis-demo','1');else on=sessionStorage.getItem('calpis-demo')==='1'}catch(e){}return on||!!S.simOff})();
+if(DEMO){const d=$('#simd');d.hidden=false;const cur=new Date(NOW()+8*36e5).toISOString().slice(0,10);
  d.innerHTML=`展示用：模擬日期 <input type="date" id="simdt" value="${cur}" min="2027-04-01" max="2027-07-10"> <button class="btn" id="simclr">回到今天</button>`;
  $('#simdt').onchange=e=>{const v=e.target.value;if(!v)return;S.simOff=Date.parse(v+'T12:00:00+08:00')-Date.now();save();location.reload()};
  $('#simclr').onclick=()=>{S.simOff=0;save();location.reload()}}
