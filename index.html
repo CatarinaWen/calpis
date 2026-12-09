@@ -206,6 +206,16 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 .v.closed>*:not(.gate){display:none!important}.v:not(.closed)>.gate{display:none}
 .sched{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:10px 0;padding:8px 14px;border-radius:14px;background:rgba(0,48,96,.7);border:1px solid rgba(0,191,255,.5);font-size:14px}
 .sched span{font-size:13px;color:#FFE08A}.sched.on span{color:#3DDC84}
+
+/* 網頁相機、展示日期按鈕 */
+.cam{position:relative;width:min(420px,100%);border-radius:16px;overflow:hidden;background:#001a38;border:2px solid #fff;box-shadow:0 0 24px rgba(0,191,255,.5);margin:8px auto}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .cd{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;font-weight:900;color:#fff;text-shadow:0 0 24px #00BFFF;pointer-events:none}
+.cam .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.cam .fl.go{animation:camfl .45s ease}@keyframes camfl{0%{opacity:.95}100%{opacity:0}}
+.camtip{position:absolute;left:10px;top:8px;font-size:13px;background:rgba(0,48,96,.75);border-radius:99px;padding:2px 10px}
+.btn.sm{font-size:13px;padding:6px 12px;margin:3px}.btn.on{background:#fff;color:var(--brand)}
+.simb{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin-top:6px}.simb input{font:inherit;font-size:14px;border-radius:8px;padding:4px 6px}
+#simd{text-align:center}
 </style></head>
 <body>
 <canvas id="cv"></canvas>
@@ -228,10 +238,13 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 <section class="v" id="v_game"><h2>每週解鎖新遊戲</h2><p>4/15 先開放第一個遊戲，之後每週一再解鎖一個新遊戲，開放的遊戲會一直玩到 6/30，最後六個遊戲全部開放。每週會指定一個「本週挑戰」，只有它列入全台排行榜，<b>本週挑戰前三名</b>可以獲得可爾必思<b>兩瓶 77 折</b>優惠券！其他開放的遊戲可以自由玩。</p><div class="wkg" id="wkg"></div><div class="lb" id="lb"></div><div class="note" id="gmsg" style="opacity:1"></div><iframe id="gframe" title="點點星河 每週限時挑戰" loading="lazy" allow="autoplay"></iframe></section>
 <section class="v" id="v_sticker"><h2>星星拍貼</h2><p>選一款模板，拍照或上傳照片，拍滿四格就能收藏！點一下畫面上的格子，可以選擇要拍或要換的那一格。每個月都有不同的限定框。</p>
 <div class="note" style="opacity:1">點選下面的預覽，切換拍貼外框｜<b id="mnow"></b></div><div class="tpl" id="tpl"></div><canvas id="bc"></canvas>
-<div class="bar"><label class="btn p">拍照<input type="file" id="bcap" accept="image/*" capture="user" hidden></label><label class="btn">上傳照片<input type="file" id="bup" accept="image/*" multiple hidden></label></div>
+<div class="cam" id="cam" hidden><video id="camv" playsinline muted autoplay></video><div class="cd" id="camcd"></div><div class="fl" id="camfl"></div><div class="camtip" id="camtip"></div></div>
+<div class="bar" id="camoff"><button class="btn p" id="camon">開啟相機拍照</button><label class="btn">上傳照片<input type="file" id="bup" accept="image/*" multiple hidden></label></div>
+<div class="bar" id="camctl" hidden><button class="btn p" id="camone">拍這一格</button><button class="btn p" id="camall">連拍剩下的格子</button><button class="btn" id="camflip">換鏡頭</button><button class="btn" id="camx">關閉相機</button></div>
+<div class="bar"><label class="btn" style="font-size:14px">用手機相機 App 拍<input type="file" id="bcap" accept="image/*" capture="user" hidden></label></div>
 <div class="skctl" id="skctl" hidden><span>貼紙大小</span><input type="range" id="sks" min="8" max="80" aria-label="貼紙大小"><button class="btn" id="skr">旋轉</button><button class="btn" id="skd">刪除貼紙</button></div>
 <div class="aist"><h3>✦ AI 專屬貼紙</h3><p class="note" style="opacity:.9">輸入一句話，生成你的專屬貼紙，再拖到拍貼上任何位置。</p><div class="af"><input id="aiq" maxlength="30" placeholder="例如：戴耳機的藍色貓咪" aria-label="貼紙描述"><button class="btn p" id="aigo">生成貼紙</button></div><div class="aitray" id="aitray"></div></div>
-<div class="bar"><button class="btn" id="bclr">清除重拍</button><button class="btn p" id="bsave">收藏拍貼</button><button class="btn p" id="bdl">下載拍貼</button></div><div class="note" id="bmsg"></div>
+<div class="bar"><button class="btn" id="bclr">清除重拍</button><button class="btn p" id="balb">存到相簿</button><button class="btn p" id="bsave">收藏拍貼</button><button class="btn" id="bdl">下載拍貼</button></div><div class="note" id="bmsg"></div>
 <div class="demo">展示用：切換月份看限定框 <select id="mdemo" aria-label="切換月份"></select></div></section>
 </main>
 <div class="ov" id="mo"><div id="m"></div></div>
@@ -607,22 +620,46 @@ const order=()=>{const m=curM(),lim=TP.map((t,i)=>i).filter(i=>TP[i].lim);return
 function thumbs(){const mf=MF.find(f=>f.m===curM());$('#mnow').textContent=mf?`本月限定：${mf.n}`:'';
 tl.innerHTML=order().map(i=>{const t=TP[i],op=isOpen(t);return`<button class="tp${i===ti?' on':''}${op?'':' lk'}" data-i="${i}"><canvas></canvas>${t.n}${t.lim?`<small>${op?'本月限定':t.lim+' 月限定'}</small>`:''}</button>`}).join('');
 tl.querySelectorAll('.tp').forEach(b=>render(TP[+b.dataset.i],[],b.querySelector('canvas'),-1,1))}
-tl.onclick=e=>{const b=e.target.closest('.tp');if(!b)return;const t=TP[+b.dataset.i];if(!isOpen(t)){msg(`「${t.n}」只在 ${t.lim} 月開放，${t.lim} 月再來拍吧！`);return}ti=+b.dataset.i;thumbs();draw();msg()};
+tl.onclick=e=>{const b=e.target.closest('.tp');if(!b)return;setTimeout(()=>CAM&&camAspect(),0);const t=TP[+b.dataset.i];if(!isOpen(t)){msg(`「${t.n}」只在 ${t.lim} 月開放，${t.lim} 月再來拍吧！`);return}ti=+b.dataset.i;thumbs();draw();msg()};
 $('#mdemo').innerHTML='<option value="">依照今天日期</option>'+MF.map(f=>`<option value="${f.m}"${S.fm===f.m?' selected':''}>${f.m} 月</option>`).join('');
 $('#mdemo').onchange=e=>{S.fm=+e.target.value||null;save();if(!isOpen(TP[ti]))ti=0;thumbs();draw()};
-function put(c){bph[sel]=c;const n=[0,1,2,3].find(i=>!bph[i]);sel=n!==undefined?n:(sel+1)%4;draw();msg(done())}
+function put(c){if(!c)return;bph[sel]=c;const n=[0,1,2,3].find(i=>!bph[i]);sel=n!==undefined?n:(sel+1)%4;draw();msg(done())}
 const ldI=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
 const ldU=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
 const addPh=async fs=>{for(const f of fs){try{put(await(window.createImageBitmap?createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>ldI(f)):ldI(f)))}catch(_){msg('無法讀取這張圖片')}}};
-$('#bup').onchange=async e=>{await addPh(e.target.files);e.target.value=''};$('#bcap').onchange=async e=>{await addPh(e.target.files);e.target.value=''};
+$('#bup').onchange=async e=>{await addPh(e.target.files);e.target.value=''};
+// ---- 網頁內直接開相機拍照（倒數 3 秒、可單拍一格或連拍剩下的格子）----
+let CAM=null,facing='user',camBusy=false;const camv=$('#camv'),slp2=ms=>new Promise(r=>setTimeout(r,ms));
+async function camStart(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('這個瀏覽器不能開相機，請改用「用手機相機 App 拍」或「上傳照片」');return}
+ try{camStop2();CAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:960}},audio:false});camv.srcObject=CAM;await camv.play();
+  camv.style.transform=facing==='user'?'scaleX(-1)':'none';$('#cam').hidden=false;$('#camoff').hidden=true;$('#camctl').hidden=false;camAspect();msg('相機開好了！按「拍這一格」或「連拍剩下的格子」，每張會倒數 3 秒');$('#cam').scrollIntoView({block:'center',behavior:'smooth'})}
+ catch(e){msg(e&&e.name==='NotAllowedError'?'相機權限被拒絕了：請到瀏覽器設定允許這個網站使用相機，再按一次「開啟相機拍照」':'開不了相機，請改用「用手機相機 App 拍」或「上傳照片」')}}
+function camStop2(){if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null}camv.srcObject=null;$('#cam').hidden=true;$('#camoff').hidden=false;$('#camctl').hidden=true}
+window.stopCam=camStop2;
+function camAspect(){const c=TP[ti].s[sel]||TP[ti].s[0];$('#cam').style.aspectRatio=`${c[2]}/${c[3]}`;$('#camtip').textContent=`第 ${sel+1} 格`}
+function grab(){const c=TP[ti].s[sel]||TP[ti].s[0],cr=c[2]/c[3],vw=camv.videoWidth||1280,vh=camv.videoHeight||960;let sw=vw,sh=vh;if(vw/vh>cr)sw=vh*cr;else sh=vw/cr;
+ const o=document.createElement('canvas');o.width=Math.round(sw);o.height=Math.round(sh);const x=o.getContext('2d');if(facing==='user'){x.translate(o.width,0);x.scale(-1,1)}x.drawImage(camv,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,o.width,o.height);return o}
+async function shootOne(){camAspect();for(let k=3;k>0;k--){$('#camcd').textContent=k;await slp2(800)}$('#camcd').textContent='';const f=$('#camfl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');put(grab());camAspect()}
+$('#camon').onclick=camStart;$('#camx').onclick=()=>{camStop2();msg(done())};
+$('#camflip').onclick=()=>{facing=facing==='user'?'environment':'user';camStart()};
+$('#camone').onclick=async()=>{if(camBusy||!CAM)return;camBusy=true;await shootOne();camBusy=false};
+$('#camall').onclick=async()=>{if(camBusy||!CAM)return;camBusy=true;const todo=[0,1,2,3].filter(i=>!bph[i]);if(!todo.length){bph=[];sel=0;draw();todo.push(0,1,2,3)}
+ for(const i of todo){if(!CAM)break;sel=i;draw();await shootOne();await slp2(400)}camBusy=false;if(bph.filter(Boolean).length>3){camStop2();msg('拍好了！可以加貼紙，再按「存到相簿」')}};
+// ---- 存到相簿：iPhone 用分享面板的「儲存影像」，Android 直接下載到相簿 ----
+function sheetBlob(){const o=document.createElement('canvas');render(TP[ti],bph,o,-1,0,false);return new Promise(r=>o.toBlob(r,'image/png'))}
+$('#balb').onclick=async()=>{if(!bph.some(Boolean)){msg('先拍幾張照片再存吧');return}const blob=await sheetBlob(),name='calpis-photo-'+Date.now()+'.png',file=new File([blob],name,{type:'image/png'});
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});msg('在分享選單點「儲存影像」，就會存進照片 App');return}catch(e){if(e&&e.name==='AbortError')return}}
+ const u=URL.createObjectURL(blob);if(!ios){const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+ showMsg(`<h2>存到相簿</h2><img src="${u}" alt="拍貼" style="width:auto;max-width:min(300px,100%);max-height:52vh;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)"><p>${ios?'<b>長按上面的圖片 →「加入照片」</b>就會存進相簿。':'已經下載到手機了，到相簿的「下載」資料夾就看得到。<br>沒看到的話，<b>長按上面的圖片 →「下載圖片」</b>。'}</p>`)};$('#bcap').onchange=async e=>{await addPh(e.target.files);e.target.value=''};
 $('#bclr').onclick=()=>{bph=[];sel=0;STK.length=0;SSEL=null;ctl();draw();msg()};
-$('#bdl').onclick=async()=>{render(TP[ti],bph,bc,-1,0,false);const blob=await new Promise(r=>bc.toBlob(r,'image/png'));draw();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='calpis-photo-sticker.png';a.click();msg('已下載拍貼')};
+$('#bdl').onclick=async()=>{if(!bph.some(Boolean)){msg('先拍幾張照片再下載吧');return}render(TP[ti],bph,bc,-1,0,false);const blob=await new Promise(r=>bc.toBlob(r,'image/png'));draw();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='calpis-photo-sticker.png';a.click();msg('已下載拍貼')};
 // ---- 拍貼畫面：點格子選位置；拖曳貼紙 ----
 let drag=null;const toT=e=>{const r=bc.getBoundingClientRect();return[(e.clientX-r.left)*bc.width/r.width,(e.clientY-r.top)*bc.height/r.height]};
 const hitS=(X,Y)=>{const t=TP[ti];for(let i=STK.length-1;i>=0;i--){const s=STK[i],w=s.fw*t.w,h=w*s.c.height/s.c.width,dx=X-s.fx*t.w,dy=Y-s.fy*t.h,co=Math.cos(-s.r),si=Math.sin(-s.r);if(Math.abs(dx*co-dy*si)<w/2&&Math.abs(dx*si+dy*co)<h/2)return i}return-1};
 bc.onpointerdown=e=>{const[X,Y]=toT(e),i=hitS(X,Y);if(i>=0){SSEL=i;STK.push(STK.splice(i,1)[0]);SSEL=STK.length-1;drag={X,Y,fx:STK[SSEL].fx,fy:STK[SSEL].fy};bc.setPointerCapture(e.pointerId);ctl();draw()}else drag={cell:true}};
 bc.onpointermove=e=>{if(!drag||drag.cell)return;const[X,Y]=toT(e),t=TP[ti],s=STK[SSEL];s.fx=Math.max(0,Math.min(1,drag.fx+(X-drag.X)/t.w));s.fy=Math.max(0,Math.min(1,drag.fy+(Y-drag.Y)/t.h));draw()};
-bc.onpointerup=e=>{if(drag&&drag.cell){const[X,Y]=toT(e),i=TP[ti].s.findIndex(([a,b,w,h])=>X>=a&&X<=a+w&&Y>=b&&Y<=b+h);SSEL=null;ctl();if(i>=0){sel=i;msg('已選第 '+(i+1)+' 格，下一張照片會放在這裡')}draw()}drag=null};
+bc.onpointerup=e=>{if(drag&&drag.cell){const[X,Y]=toT(e),i=TP[ti].s.findIndex(([a,b,w,h])=>X>=a&&X<=a+w&&Y>=b&&Y<=b+h);SSEL=null;ctl();if(i>=0){sel=i;msg('已選第 '+(i+1)+' 格，下一張照片會放在這裡');CAM&&camAspect()}draw()}drag=null};
 function ctl(){const on=SSEL!==null&&STK[SSEL];$('#skctl').hidden=!on;if(on)$('#sks').value=Math.round(STK[SSEL].fw*100)}
 $('#sks').oninput=e=>{if(SSEL===null)return;STK[SSEL].fw=+e.target.value/100;draw()};
 $('#skr').onclick=()=>{if(SSEL===null)return;STK[SSEL].r+=Math.PI/12;draw()};
@@ -721,10 +758,16 @@ addEventListener('message',e=>{const d=e.data||{};const f=$('#gframe');if(!f||e.
 document.addEventListener('click',e=>{const b=e.target.closest('.gate [data-g]');if(b)go(b.dataset.g)});
 function renderSched(){const ph=phase(),el=$('#sched');if(!el)return;el.innerHTML=`<b>活動期間 4/15（四）– 6/30（三）</b><span>${ph==='pre'?'4/15 開放':ph==='on'?'● 活動進行中':'活動已結束'}</span>`;el.className='sched '+ph}
 // 展示模式：網址任何位置有 demo=1 都可以（包含放在 # 後面），開啟後這個分頁會記住
-const DEMO=(()=>{let on=/[?&#]demo(=1)?([&#]|$)/.test(location.href);try{if(on)sessionStorage.setItem('calpis-demo','1');else on=sessionStorage.getItem('calpis-demo')==='1'}catch(e){}return on||!!S.simOff})();
+// 展示用模擬日期：DEMO_ALWAYS=true 時一直顯示（正式上線改成 false，就只有網址加 ?demo=1 才會出現）
+const DEMO_ALWAYS=true;
+const DEMO=DEMO_ALWAYS||/[?&#]demo(=1)?([&#]|$)/.test(location.href)||!!S.simOff;
 if(DEMO){const d=$('#simd');d.hidden=false;const cur=new Date(NOW()+8*36e5).toISOString().slice(0,10);
- d.innerHTML=`展示用：模擬日期 <input type="date" id="simdt" value="${cur}" min="2027-04-01" max="2027-07-10"> <button class="btn" id="simclr">回到今天</button>`;
- $('#simdt').onchange=e=>{const v=e.target.value;if(!v)return;S.simOff=Date.parse(v+'T12:00:00+08:00')-Date.now();save();location.reload()};
+ const P=[['2027-04-16','4/16 開幕'],['2027-04-20','4/20 四月'],['2027-05-07','5/7 可爾必思日'],['2027-05-12','5/12 五月'],['2027-06-10','6/10 六月'],['2027-07-01','7/1 結束後']];
+ d.innerHTML=`<b>展示用：模擬日期</b>（現在：${S.simOff?cur.replace(/-/g,'/'):'今天'}）<div class="simb">${P.map(([v,t])=>`<button class="btn sm${S.simOff&&cur===v?' on':''}" data-sim="${v}">${t}</button>`).join('')}</div>
+ <div class="simb"><input type="date" id="simdt" value="${cur}" min="2027-04-01" max="2027-07-10"><button class="btn sm" id="simgo">跳到這天</button><button class="btn sm" id="simclr">回到今天</button></div>`;
+ const jump=v=>{if(!v)return;S.simOff=Date.parse(v+'T12:00:00+08:00')-Date.now();save();location.reload()};
+ d.onclick=e=>{const b=e.target.closest('[data-sim]');if(b)jump(b.dataset.sim)};
+ $('#simgo').onclick=()=>jump($('#simdt').value);
  $('#simclr').onclick=()=>{S.simOff=0;save();location.reload()}}
 claimCoupons();
 go('home');$('#io').classList.add('on');
