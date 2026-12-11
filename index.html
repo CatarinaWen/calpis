@@ -204,6 +204,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 /* 活動期間 */
 .gate{width:min(520px,100%);margin:30px auto;background:rgba(0,40,90,.92);border:1.5px solid var(--sky);border-radius:24px;padding:22px 18px;box-shadow:0 0 40px rgba(0,191,255,.4)}
 .v.closed>*:not(.gate){display:none!important}.v:not(.closed)>.gate{display:none}
+.capf{margin:10px 0;padding:8px 14px;border-radius:14px;border:1px solid var(--pnl,rgba(0,191,255,.5));font-size:14px}.capf #capin{min-width:0;width:12em;letter-spacing:.05em}.capf .note .btn{margin-left:6px}#capmsg:empty{display:none}#capmsg{color:#E0532B}
 .sched{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:10px 0;padding:8px 14px;border-radius:14px;background:rgba(0,48,96,.7);border:1px solid rgba(0,191,255,.5);font-size:14px}
 .sched span{font-size:13px;color:#FFE08A}.sched.on span{color:#3DDC84}
 
@@ -256,7 +257,7 @@ main input:not([type=checkbox]):not([type=range]),main select,main textarea{bord
 <div class="hl"><div id="hp" class="note"></div><h1>點點星河</h1>
 <p>每一瓶可爾必思，都是點亮一顆星星的機會。</p>
 <div><button class="btn p" id="enter">點星星</button><button class="btn" data-g="sticker">星星拍貼</button><button class="btn" id="ni2">了解活動</button></div><div class="note" id="coin"></div>
-<div class="sched" id="sched"></div><div class="note">Demo 模式｜瓶蓋代碼 CP-DEMO-0001（日後由 QR Code 帶入）</div><div class="demo" id="simd" hidden></div></div>
+<div class="sched" id="sched"></div><div class="capf" id="capf"><b>輸入瓶蓋序號</b>，每瓶可得 1 個星星代幣<div class="simb"><input id="capin" placeholder="例：CP-AB12-3456" maxlength="20" autocomplete="off" autocapitalize="characters"><button class="btn sm p" id="capgo">登記</button></div><div class="note">Demo 模式｜示範瓶蓋序號 <b>CP-DEMO-0001</b>（可重複使用）<button class="btn sm" id="capdemo">填入</button></div><div class="note" id="capmsg"></div></div><div class="demo" id="simd" hidden></div></div>
 <div class="hr"><svg viewBox="0 0 120 340" id="hb" aria-label="可爾必思 Water 瓶"></svg></div>
 </section>
 <section class="v" id="v_map"><h2>星河地圖｜88 星座</h2><p id="mp"></p><div class="chips" id="mc"></div>
@@ -278,7 +279,7 @@ main input:not([type=checkbox]):not([type=range]),main select,main textarea{bord
 <div class="demo">展示用：切換月份看限定框 <select id="mdemo" aria-label="切換月份"></select></div></section>
 </main>
 <div class="ov" id="mo"><div id="m"></div></div>
-<div class="ov" id="io"><div class="box wide"><div id="t1"><h2>參與方式</h2><div class="steps"><div style="flex-basis:260px"><b>1 三種方式點星星</b><br>① 購買一瓶可爾必思，掃描瓶蓋<br>② 新增好友<br>③ 第一次拍完星星拍貼（只有第一次）<br><small>每項各得 1 個星星代幣，到首頁按「進入星河地圖」點星星</small></div><div><b>2 抽星星</b>點亮一顆本月或本期活動中限定星座的星星</div><div><b>3 星星水池</b>每天一張水籤，親手放進水池，籤詩才會浮現；和朋友一起打造自己的星星空間</div><div><b>4 我的頁面</b>查看地圖、朋友與星星瓶</div></div><p class="note">本期活動（五月期中考）只會抽到五月的星座，其餘星座以淡色顯示。</p></div><button class="btn p" id="ix">關閉</button></div></div>
+<div class="ov" id="io"><div class="box wide"><div id="t1"><h2>參與方式</h2><div class="steps"><div style="flex-basis:260px"><b>1 三種方式點星星</b><br>① 購買一瓶可爾必思，輸入瓶蓋序號<br>② 新增好友<br>③ 第一次拍完星星拍貼（只有第一次）<br><small>每項各得 1 個星星代幣，到首頁按「進入星河地圖」點星星</small></div><div><b>2 抽星星</b>點亮一顆本月或本期活動中限定星座的星星</div><div><b>3 星星水池</b>每天一張水籤，親手放進水池，籤詩才會浮現；和朋友一起打造自己的星星空間</div><div><b>4 我的頁面</b>查看地圖、朋友與星星瓶</div></div><p class="note">本期活動（五月期中考）只會抽到五月的星座，其餘星座以淡色顯示。</p></div><button class="btn p" id="ix">關閉</button></div></div>
 <script src="frames.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -469,7 +470,7 @@ $('#enter').onclick=enterMap;$('#ni').onclick=$('#ni2').onclick=()=>$('#io').cla
 function enterMap(){go('map');if(phase()!=='on')return;
 if(S.pend&&!S.pend.lit){showCons(S.pend.c,S.pend.d);return}
 if(S.pend&&S.pend.lit)S.pend=null;
-if(S.coins<1){showMsg('<h2>還沒有星星代幣</h2><p>有三種方式可以點星星：<br>1. 購買一瓶可爾必思，掃描瓶蓋<br>2. 新增好友<br>3. 第一次拍完星星拍貼（只有第一次）</p>','<button class="btn p" data-g="sticker">去拍星星拍貼</button>');return}
+if(S.coins<1){showMsg('<h2>還沒有星星代幣</h2><p>有三種方式可以點星星：<br>1. 購買一瓶可爾必思，輸入瓶蓋序號<br>2. 新增好友<br>3. 第一次拍完星星拍貼（只有第一次）</p>','<button class="btn p" data-g="sticker">去拍星星拍貼</button>');return}
 S.coins--;save();updCoin();if(!autoDraw()){S.coins++;save();updCoin()}}
 // --- 1 星河地圖 ---
 function renderMap(){const nl=Object.keys(S.lit).length,ok=NM.map((_,i)=>i).filter(i=>vis(i,mo));
@@ -562,9 +563,9 @@ const lc=(a,b)=>a<k&&b<k?DCOL[S.dpm[Math.max(a,b)]]:'#fff';
 $('#dip').innerHTML=`<h3>北斗七星</h3><p>每月 7 日只要購買可爾必思，就能點亮一顆北斗七星；<b>不同月份點亮的星星，顏色都不一樣</b>。一次買兩瓶，還享七七折優惠！已點亮 ${k}/7 顆${k<7?'':'，北斗七星全部點亮！'}</p><svg viewBox="0 0 250 110" style="width:min(340px,92%)">${GLD}${defs}${DE.map(([a,b])=>`<line x1="${DIP[a][0]}" y1="${DIP[a][1]}" x2="${DIP[b][0]}" y2="${DIP[b][1]}" stroke="${lc(a,b)}" stroke-opacity="${a<k&&b<k?.95:.3}" stroke-width="${a<k&&b<k?2.2:1}" ${a<k&&b<k?'':'stroke-dasharray="3 3"'}/>`).join('')}${DIP.map((p,i)=>i<k?dgc(p[0],p[1],8,DCOL[S.dpm[i]],i):dg(p[0],p[1],8,false,i)).join('')}</svg>
 <div class="dleg">${S.dpm.slice(0,k).map((m,i)=>`<span><i style="background:${DCOL[m]}"></i>第 ${i+1} 顆・${MNAME[m]}</span>`).join('')||'<span class="note">還沒有點亮的星星</span>'}</div>
 <div class="dleg mon">${DCOL.slice(1).map((c,i)=>`<span title="${MNAME[i+1]}"><i style="background:${c}"></i>${i+1}月</span>`).join('')}</div>
-<div><button class="btn p" data-buy="1">掃描瓶蓋</button></div><label class="note"><input type="checkbox" id="d7" ${S.d7?'checked':''}> 示範：假裝今天是 7 號</label>
+<div><button class="btn p" data-g="home" id="dipcap">輸入瓶蓋序號</button></div><label class="note"><input type="checkbox" id="d7" ${S.d7?'checked':''}> 示範：假裝今天是 7 號</label>
 <label class="note">示範：點亮月份 <select id="dmo">${MNAME.slice(1).map((n,i)=>`<option value="${i+1}"${dipMonth()===i+1?' selected':''}>${n}</option>`).join('')}</select></label><div class="note">${S.cp?'你的七七折優惠碼：'+S.cp:''}</div>`}
-$('#dip').onclick=e=>{const b=e.target.closest('[data-buy]');if(b)buy(+b.dataset.buy)};$('#dip').onchange=e=>{if(e.target.id==='d7'){S.d7=e.target.checked;save()}if(e.target.id==='dmo'){S.fm=+e.target.value;save();renderDip()}};
+$('#dip').onclick=e=>{if(e.target.closest('#dipcap')){go('home');setTimeout(()=>{$('#capf').scrollIntoView({block:'center'});$('#capin').focus()},50)}};$('#dip').onchange=e=>{if(e.target.id==='d7'){S.d7=e.target.checked;save()}if(e.target.id==='dmo'){S.fm=+e.target.value;save();renderDip()}};
 const RC=['#1d5fd1','#57BCF8','#7c6fd6','#e48fb5','#f2b45a','#4fb89a'],DAY=864e5,PHC={};let ROOM=null,BSEL=null;
 function mkPh(sd){if(PHC[sd])return PHC[sd];const c=document.createElement('canvas');c.width=120;c.height=300;const x=c.getContext('2d'),r=rn(hs(sd)*7),dk=r()<.5;x.fillStyle=dk?'#1B3F94':'#fff';x.fillRect(0,0,120,300);x.fillStyle=dk?'#e9edf6':'#57BCF8';for(let i=0;i<24;i++){x.beginPath();x.arc(r()*120,r()*300,3+r()*4,0,7);x.fill()}x.fillStyle=dk?'#fff':'#57BCF8';for(let i=0;i<3;i++)x.fillRect(14,14+i*92,92,80);return PHC[sd]=c.toDataURL()}
 function rankOf(j){const L=MOCK.map(m=>({w:m.who,n:5+hs(m.who)%35})).concat([{w:'我',n:Object.keys(S.lit).length}]).sort((a,b)=>b.n-a.n),w=j.me?'我':j.who,i=L.findIndex(x=>x.w===w);return{n:L[i].n,r:i+1,t:L.length}}
@@ -975,6 +976,15 @@ if(DEMO){const d=$('#simd');d.hidden=false;const cur=new Date(NOW()+8*36e5).toIS
  const jump=v=>{if(!v)return;S.simOff=Date.parse(v+'T12:00:00+08:00')-Date.now();save();location.reload()};
  $('#simgo').onclick=()=>jump($('#simdt').value);
  $('#simclr').onclick=()=>{S.simOff=0;save();location.reload()}}
+
+// ===== 瓶蓋序號 =====
+const DEMO_CAP='CP-DEMO-0001';
+function regCap(){const v=$('#capin').value.toUpperCase().replace(/[\s_]/g,'').replace(/[–—]/g,'-'),msg=$('#capmsg');S.caps=S.caps||[];
+ if(!v){msg.textContent='請先輸入瓶蓋內側的序號';return}
+ if(v!==DEMO_CAP&&!/^CP-[A-Z0-9]{4}-[0-9]{4}$/.test(v)){msg.textContent='序號格式不對，應該像 CP-AB12-3456（瓶蓋內側）';return}
+ if(v!==DEMO_CAP&&S.caps.includes(v)){msg.textContent='這個瓶蓋序號已經登記過了';return}
+ if(v!==DEMO_CAP)S.caps.push(v);msg.textContent='';$('#capin').value='';buy(1)}
+$('#capgo').onclick=regCap;$('#capin').onkeydown=e=>{if(e.key==='Enter')regCap()};$('#capdemo').onclick=()=>{$('#capin').value=DEMO_CAP;$('#capin').focus()};
 claimCoupons();
 go('home');$('#io').classList.add('on');
 </script></body></html>
