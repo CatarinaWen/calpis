@@ -204,7 +204,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 /* 活動期間 */
 .gate{width:min(520px,100%);margin:30px auto;background:rgba(0,40,90,.92);border:1.5px solid var(--sky);border-radius:24px;padding:22px 18px;box-shadow:0 0 40px rgba(0,191,255,.4)}
 .v.closed>*:not(.gate){display:none!important}.v:not(.closed)>.gate{display:none}
-.capf{text-align:center;margin:10px 0;padding:8px 14px;border-radius:14px;border:1px solid var(--pnl,rgba(0,191,255,.5));font-size:14px}.capf #capin{min-width:0;width:12em;letter-spacing:.05em}.capf .note .btn{margin-left:6px}#capmsg:empty{display:none}#capmsg{color:#E0532B}
+.capf{text-align:center;margin:10px 0;padding:8px 14px;border-radius:14px;border:1px solid var(--pnl,rgba(0,191,255,.5));font-size:14px}.capf #capin{min-width:0;width:12em;letter-spacing:.05em}.capf>b,.capf>.capt{display:block;text-align:center}.capf>.note{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;margin-top:6px}.capf .simb{justify-content:center}#capmsg:empty{display:none}#capmsg{color:#E0532B}
 .sched{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:10px 0;padding:8px 14px;border-radius:14px;background:rgba(0,48,96,.7);border:1px solid rgba(0,191,255,.5);font-size:14px}
 .sched span{font-size:13px;color:#FFE08A}.sched.on span{color:#3DDC84}
 
@@ -257,7 +257,7 @@ main input:not([type=checkbox]):not([type=range]),main select,main textarea{bord
 <div class="hl"><div id="hp" class="note"></div><h1>點點星河</h1>
 <p>每一瓶可爾必思，都是點亮一顆星星的機會。</p>
 <div><button class="btn p" id="enter">點星星</button><button class="btn" data-g="sticker">星星拍貼</button><button class="btn" id="ni2">了解活動</button></div><div class="note" id="coin"></div>
-<div class="sched" id="sched"></div><div class="capf" id="capf"><b>輸入瓶蓋序號</b>，每瓶可得 1 個星星代幣<div class="simb"><input id="capin" placeholder="例：CP-AB12-3456" maxlength="20" autocomplete="off" autocapitalize="characters"><button class="btn sm p" id="capgo">登記</button></div><div class="note">Demo 模式｜示範瓶蓋序號 <b>CP-DEMO-0001</b><button class="btn sm" id="capdemo">填入</button></div><div class="note" id="capmsg"></div></div><div class="demo" id="simd" hidden></div></div>
+<div class="sched" id="sched"></div><div class="capf" id="capf"><div class="capt"><b>輸入瓶蓋序號</b>，每瓶可得 1 個星星代幣</div><div class="simb"><input id="capin" placeholder="例：CP-AB12-3456" maxlength="20" autocomplete="off" autocapitalize="characters"><button class="btn sm p" id="capgo">登記</button></div><div class="note"><span>Demo 模式｜示範瓶蓋序號 <b>CP-DEMO-0001</b></span><button class="btn sm" id="capdemo">填入</button></div><div class="note" id="capmsg"></div></div><div class="demo" id="simd" hidden></div></div>
 <div class="hr"><svg viewBox="0 0 120 340" id="hb" aria-label="可爾必思 Water 瓶"></svg></div>
 </section>
 <section class="v" id="v_map"><h2>星河地圖｜88 星座</h2><p id="mp"></p><div class="chips" id="mc"></div>
