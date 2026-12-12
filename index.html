@@ -222,7 +222,7 @@ textarea{width:100%;height:64px;border-radius:14px;border:1.5px solid var(--bran
 .camset select{font:inherit;font-size:14px;border-radius:8px;padding:3px 6px}.flts{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.flts .chip{font-size:13px;padding:5px 10px}
 .aihint{font-size:12px;line-height:1.7;opacity:.8;text-align:left;margin-top:6px}
 
-.wdot{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.08em;background:radial-gradient(circle at 32% 30%,#fff 0 16%,transparent 18%),radial-gradient(circle,#5CC6F7,#1B66CC);box-shadow:0 0 0 2px #fff}
+.wdot{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.08em;background:radial-gradient(circle at 32% 30%,#fff 0 16%,transparent 18%),#00BFFF;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,191,255,.5)}
 .wdot.big{width:.8em;height:.8em}
 
 /* ===== 分頁配色：由左到右漸深 ===== */
@@ -245,7 +245,7 @@ main .cs.dim{opacity:.5}body[data-pg="0"] #pub{color:#E08A00}body[data-pg="0"] m
 main .lbl li{background:var(--bb)}main .lbl li.me{background:var(--pb);color:var(--pt);border-color:var(--pb)}main .lbh span,main .sched span{color:var(--ink)}
 main .wks span{background:var(--bb);border-color:var(--pnl);color:var(--ink)}main .wks .op{background:var(--pn)}
 main .st,main .ex{color:var(--ink)}
-main .cs svg line[stroke="#fff"]{stroke:var(--ink)}main .card svg line[stroke="#fff"],main .th svg line[stroke="#fff"]{stroke:var(--ink)}
+main .cs svg line[stroke="#fff"]{stroke:var(--ink)}main .card svg line[stroke="#fff"],main .th svg line[stroke="#fff"]{stroke:#00BFFF}
 main input:not([type=checkbox]):not([type=range]),main select,main textarea{border-color:var(--pnl)}
 </style></head>
 <body>
@@ -422,8 +422,8 @@ const lit=(c,d)=>!!S.lit[c+'-'+d];const ACT=()=>PH[S.ph].mo;let mo=ACT(),focusSt
 const IN=[[-.45,-.35,.15],[.4,-.4,.11],[.05,.1,.17],[-.35,.5,.1],[.5,.4,.12],[-.05,-.6,.08]];
 const GLD='<defs><radialGradient id="gl"><stop offset="0" stop-color="#00BFFF" stop-opacity=".75"/><stop offset="1" stop-color="#00BFFF" stop-opacity="0"/></radialGradient></defs>';
 // 星星＝可爾必思水語瓶身的水玉：點亮是亮藍色水玉（帶白色反光），沒點亮是淡淡的水玉外框
-const WDOT=['#29A8F0','#5CC6F7','#1B66CC','#3DB8F5'];
-const dg=(x,y,r,on,k)=>{const c=WDOT[k%WDOT.length];return on?`<g transform="translate(${x},${y})"><circle r="${r*2.4}" fill="url(#gl)"/><circle r="${r*1.08}" fill="#fff"/><circle r="${r}" fill="${c}"/><ellipse cx="${-r*.32}" cy="${-r*.36}" rx="${r*.3}" ry="${r*.2}" fill="#fff" opacity=".9" transform="rotate(-30 ${-r*.32} ${-r*.36})"/><circle cx="${r*.38}" cy="${r*.3}" r="${r*.1}" fill="#fff" opacity=".7"/></g>`
+const WDOT=['#00BFFF','#FFFFFF'];
+const dg=(x,y,r,on,k)=>{const c=WDOT[k%WDOT.length],w=c==='#FFFFFF';return on?`<g transform="translate(${x},${y})"><circle r="${r*2.4}" fill="url(#gl)"/><circle r="${r*1.1}" fill="${w?'#00BFFF':'#fff'}"/><circle r="${r*(w?.9:1)}" fill="${c}"/><ellipse cx="${-r*.32}" cy="${-r*.36}" rx="${r*.26}" ry="${r*.17}" fill="${w?'#00BFFF':'#fff'}" opacity="${w?.45:.9}" transform="rotate(-30 ${-r*.32} ${-r*.36})"/><circle cx="${r*.38}" cy="${r*.3}" r="${r*.1}" fill="${w?'#00BFFF':'#fff'}" opacity=".6"/></g>`
  :`<g transform="translate(${x},${y})" opacity=".6"><circle r="${r}" fill="rgba(92,198,247,.18)" stroke="#5CC6F7" stroke-width="${r/7}"/><circle cx="${-r*.3}" cy="${-r*.32}" r="${r*.16}" fill="#fff" opacity=".6"/></g>`};
 function csvg(i,big,L=lit,hl=-1){const{P,E}=GEO[i];let s=`<svg viewBox="-10 -10 120 120">${GLD}`;
 E.forEach(([a,b])=>{const on=L(i,a)&&L(i,b);s+=`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${on?'#fff':'#00BFFF'}" stroke-opacity="${on?.95:.35}" stroke-width="${on?1.4:.7}" ${on?'':'stroke-dasharray="2 2"'}/>`});
